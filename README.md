@@ -13,6 +13,8 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Third-person-visible placeholder blaster
 - WASD movement, Shift sprinting, and Space jumping
 - Camera-relative movement and character facing
+- Basic procedural limb movement for walking and sprinting
+- Atmospheric distance fog in the training environment
 - Hitscan practice firing with center-screen reticle
 - Right-mouse over-shoulder aiming with a closer camera field of view
 - Magazine and reserve ammunition, plus timed reload using R
