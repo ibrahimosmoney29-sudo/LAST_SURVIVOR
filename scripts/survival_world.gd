@@ -488,9 +488,29 @@ func _build_inventory_panel() -> void:
 	var divider := HSeparator.new()
 	column.add_child(divider)
 	var recipes := Label.new()
-	recipes.text = "CRAFTING\nBandage: C\nWilderness: 2 berries + 1 wood\nApocalypse: 2 cloth + 1 berry\n\nBUILDING\nShelter: B\nWilderness: 6 wood\nApocalypse: 6 scrap + 3 cloth\n\nCAMPFIRE: V\nWilderness: 4 wood + 3 stone\nApocalypse: 4 scrap + 3 cloth\nRest nearby for faster stamina recovery.\n\nPress I to close this panel."
-	recipes.add_theme_font_size_override("font_size", 15)
+	recipes.text = "CRAFTING\nBandage: 2 berries + 1 wood (Wilderness)\nBandage: 2 cloth + 1 berry (Apocalypse)\n\nBUILDING\nShelter: 6 wood OR 6 scrap + 3 cloth\nCampfire: 4 wood + 3 stone OR 4 scrap + 3 cloth\nRest near a campfire for faster stamina recovery."
+	recipes.add_theme_font_size_override("font_size", 14)
 	column.add_child(recipes)
+	var craft_button := Button.new()
+	craft_button.text = "CRAFT BANDAGE  [C]"
+	craft_button.custom_minimum_size = Vector2(0, 38)
+	craft_button.pressed.connect(player._craft_bandage)
+	column.add_child(craft_button)
+	var shelter_button := Button.new()
+	shelter_button.text = "BUILD SHELTER  [B]"
+	shelter_button.custom_minimum_size = Vector2(0, 38)
+	shelter_button.pressed.connect(player._build_shelter)
+	column.add_child(shelter_button)
+	var fire_button := Button.new()
+	fire_button.text = "BUILD CAMPFIRE  [V]"
+	fire_button.custom_minimum_size = Vector2(0, 38)
+	fire_button.pressed.connect(player._build_campfire)
+	column.add_child(fire_button)
+	var close_button := Button.new()
+	close_button.text = "CLOSE INVENTORY"
+	close_button.custom_minimum_size = Vector2(0, 34)
+	close_button.pressed.connect(_toggle_inventory)
+	column.add_child(close_button)
 	hud.add_child(inventory_panel)
 
 func _toggle_inventory() -> void:
