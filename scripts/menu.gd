@@ -48,8 +48,8 @@ func _build_interface() -> void:
 
 	var footer := Label.new()
 	footer.text = "EARLY DEVELOPMENT BUILD  |  GODOT 4"
-	footer.position = Vector2(80, -38)
 	footer.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	footer.position = Vector2(80, -38)
 	footer.size = Vector2(420, 24)
 	footer.add_theme_font_size_override("font_size", 12)
 	footer.add_theme_color_override("font_color", Color(0.45, 0.52, 0.5, 1.0))
