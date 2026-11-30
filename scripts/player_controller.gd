@@ -2,6 +2,9 @@ extends CharacterBody3D
 
 signal ammo_changed(current: int, reserve: int)
 signal reload_state_changed(is_reloading: bool)
+signal health_changed(current: int, maximum: int)
+signal pickup_collected(message: String)
+signal eliminated
 
 @export var walk_speed: float = 5.0
 @export var sprint_speed: float = 8.0
@@ -12,6 +15,7 @@ signal reload_state_changed(is_reloading: bool)
 @export var shot_range: float = 120.0
 @export var magazine_size: int = 24
 @export var reload_duration: float = 1.6
+@export var maximum_health: int = 100
 
 var camera_pitch: float = deg_to_rad(-12.0)
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
@@ -20,6 +24,8 @@ var reload_timer: float = 0.0
 var ammo_in_magazine: int = 24
 var reserve_ammo: int = 96
 var is_reloading: bool = false
+var current_health: int = 100
+var is_eliminated: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
@@ -28,12 +34,17 @@ var is_reloading: bool = false
 
 func _ready() -> void:
 	ammo_in_magazine = magazine_size
+	current_health = maximum_health
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
+	health_changed.emit(current_health, maximum_health)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_eliminated:
+		return
+
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotation.y -= event.relative.x * mouse_sensitivity
 		camera_pitch = clampf(
@@ -57,6 +68,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_eliminated:
+		return
+
 	fire_timer = maxf(0.0, fire_timer - delta)
 
 	if is_reloading:
@@ -98,7 +112,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _try_fire() -> void:
-	if is_reloading or fire_timer > 0.0:
+	if is_eliminated or is_reloading or fire_timer > 0.0:
 		return
 	if ammo_in_magazine <= 0:
 		_start_reload()
@@ -122,7 +136,7 @@ func _try_fire() -> void:
 
 
 func _start_reload() -> void:
-	if is_reloading or ammo_in_magazine >= magazine_size or reserve_ammo <= 0:
+	if is_eliminated or is_reloading or ammo_in_magazine >= magazine_size or reserve_ammo <= 0:
 		return
 	is_reloading = true
 	reload_timer = reload_duration
@@ -137,3 +151,39 @@ func _finish_reload() -> void:
 	is_reloading = false
 	reload_state_changed.emit(false)
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
+
+
+func take_damage(amount: int) -> void:
+	if is_eliminated or amount <= 0:
+		return
+	current_health = maxi(0, current_health - amount)
+	health_changed.emit(current_health, maximum_health)
+	if current_health == 0:
+		is_eliminated = true
+		eliminated.emit()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func collect_pickup(pickup_kind: String, amount: int) -> bool:
+	if is_eliminated or amount <= 0:
+		return false
+
+	if pickup_kind == "health":
+		if current_health >= maximum_health:
+			return false
+		var previous_health := current_health
+		current_health = mini(maximum_health, current_health + amount)
+		health_changed.emit(current_health, maximum_health)
+		pickup_collected.emit("Health +" + str(current_health - previous_health))
+		return true
+
+	if pickup_kind == "ammo":
+		if reserve_ammo >= 180:
+			return false
+		var previous_ammo := reserve_ammo
+		reserve_ammo = mini(180, reserve_ammo + amount)
+		ammo_changed.emit(ammo_in_magazine, reserve_ammo)
+		pickup_collected.emit("Ammo +" + str(reserve_ammo - previous_ammo))
+		return true
+
+	return false
