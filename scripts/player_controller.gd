@@ -26,8 +26,10 @@ var reserve_ammo: int = 96
 var is_reloading: bool = false
 var current_health: int = 100
 var is_eliminated: bool = false
+var is_aiming: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
+@onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var body_visual: Node3D = $BodyVisual
 
@@ -59,6 +61,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_ESCAPE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		is_aiming = event.pressed
+		_update_aim_state()
+
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -92,7 +98,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
 
-	if move_direction.length_squared() > 0.001:
+	if is_aiming:
+		body_visual.rotation.y = camera_pivot.rotation.y
+	elif move_direction.length_squared() > 0.001:
 		body_visual.rotation.y = atan2(-move_direction.x, -move_direction.z)
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -180,6 +188,13 @@ func collect_pickup(pickup_kind: String, amount: int) -> bool:
 		return true
 
 	return false
+
+
+func _update_aim_state() -> void:
+	camera.fov = 58.0 if is_aiming else 75.0
+	spring_arm.position.x = 0.55 if is_aiming else 0.0
+	if is_aiming:
+		body_visual.rotation.y = camera_pivot.rotation.y
 
 
 func _configure_input_actions() -> void:
