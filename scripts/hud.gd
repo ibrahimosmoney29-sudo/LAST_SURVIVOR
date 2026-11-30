@@ -7,9 +7,12 @@ var match_label: Label
 var pickup_label: Label
 var is_reloading: bool = false
 var pickup_message_timer: Timer
+var pause_overlay: Control
+var is_paused: bool = false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var reticle := Label.new()
 	reticle.text = "+"
 	reticle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -34,6 +37,7 @@ func _ready() -> void:
 	pickup_message_timer.wait_time = 2.2
 	pickup_message_timer.timeout.connect(_clear_pickup_message)
 	add_child(pickup_message_timer)
+	_create_pause_menu()
 
 
 func _make_label(value: String, font_size: int, preset: int, offset: Vector2, label_size: Vector2) -> Label:
@@ -94,3 +98,85 @@ func show_end_state(message: String) -> void:
 		status_label.add_theme_font_size_override("font_size", 24)
 	if match_label:
 		match_label.text = "MATCH ENDED"
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		toggle_pause()
+		get_viewport().set_input_as_handled()
+
+
+func _create_pause_menu() -> void:
+	pause_overlay = Control.new()
+	pause_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_overlay.visible = false
+	pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(pause_overlay)
+
+	var dimmer := ColorRect.new()
+	dimmer.color = Color(0.015, 0.025, 0.035, 0.78)
+	dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_overlay.add_child(dimmer)
+
+	var panel := PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-180, -145)
+	panel.size = Vector2(360, 290)
+	pause_overlay.add_child(panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 14)
+	panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	layout.add_child(heading)
+
+	var resume_button := Button.new()
+	resume_button.text = "RESUME"
+	resume_button.custom_minimum_size = Vector2(0, 44)
+	resume_button.pressed.connect(_resume_game)
+	layout.add_child(resume_button)
+
+	var restart_button := Button.new()
+	restart_button.text = "RESTART TRAINING"
+	restart_button.custom_minimum_size = Vector2(0, 44)
+	restart_button.pressed.connect(_restart_game)
+	layout.add_child(restart_button)
+
+	var quit_button := Button.new()
+	quit_button.text = "QUIT GAME"
+	quit_button.custom_minimum_size = Vector2(0, 44)
+	quit_button.pressed.connect(_quit_game)
+	layout.add_child(quit_button)
+
+
+func toggle_pause() -> void:
+	if is_paused:
+		_resume_game()
+		return
+	is_paused = true
+	pause_overlay.visible = true
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _resume_game() -> void:
+	is_paused = false
+	pause_overlay.visible = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _restart_game() -> void:
+	is_paused = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	get_tree().reload_current_scene()
+
+
+func _quit_game() -> void:
+	get_tree().paused = false
+	get_tree().quit()
