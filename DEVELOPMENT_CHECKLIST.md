@@ -83,7 +83,7 @@ Status key:
 ## Phase 7 — Menus and presentation
 - [x] Basic in-game pause menu with resume, restart, main menu, and quit
 - [x] Tactical main menu with Play Training, Settings, and Quit
-- [x] Basic frame-rate and fullscreen settings
+- [x] Persistent frame-rate, fullscreen, and mouse-sensitivity settings
 - [ ] Full lobby and player profile
 - [ ] Character and equipment screens
 - [ ] Settings and graphics options
