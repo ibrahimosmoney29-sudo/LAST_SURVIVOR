@@ -23,9 +23,11 @@ func _ready() -> void:
 	player.connect("reload_state_changed", Callable(hud, "set_reloading"))
 	player.connect("health_changed", Callable(hud, "update_health"))
 	player.connect("pickup_collected", Callable(hud, "show_pickup"))
+	player.connect("inventory_changed", Callable(hud, "update_inventory"))
 	player.connect("eliminated", Callable(self, "_on_player_eliminated"))
 	hud.update_ammo(player.ammo_in_magazine, player.reserve_ammo)
 	hud.update_health(player.current_health, player.maximum_health)
+	hud.update_inventory(player.medkit_count)
 	_create_zone_ring()
 
 
