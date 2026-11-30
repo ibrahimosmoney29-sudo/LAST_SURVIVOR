@@ -20,6 +20,7 @@ var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravi
 func _ready() -> void:
 	current_hit_points = hit_points
 	home_position = global_position
+	patrol_index = 1 if patrol_offsets.size() > 1 else 0
 
 
 func _physics_process(delta: float) -> void:
