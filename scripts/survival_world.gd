@@ -419,11 +419,13 @@ func _update_objective() -> void:
 		objective_label.text = "OBJECTIVE COMPLETE  /  Shelter established. Keep your needs supplied."
 		return
 	var inv := player.inventory
-	var gathered := int(inv.get("wood", 0)) + int(inv.get("stone", 0)) + int(inv.get("berries", 0)) + int(inv.get("water", 0)) + int(inv.get("scrap", 0)) + int(inv.get("cloth", 0))
-	var required := 6
-	var progress := mini(gathered, required)
-	var shelter_cost := "6 wood" if GameSession.selected_mode == "WILDERNESS" else "6 scrap + 3 cloth"
-	objective_label.text = "FIRST OBJECTIVE  /  Gather supplies (%d/%d), then build a shelter (%s)." % [progress, required, shelter_cost]
+	if GameSession.selected_mode == "WILDERNESS":
+		var wood_count := int(inv.get("wood", 0))
+		objective_label.text = "FIRST OBJECTIVE  /  Collect wood (%d/6), then build your shelter." % mini(wood_count, 6)
+	else:
+		var scrap_count := int(inv.get("scrap", 0))
+		var cloth_count := int(inv.get("cloth", 0))
+		objective_label.text = "FIRST OBJECTIVE  /  Collect scrap (%d/6) and cloth (%d/3), then build your shelter." % [mini(scrap_count, 6), mini(cloth_count, 3)]
 
 func _show_message(value: String) -> void:
 	if is_instance_valid(message_label):
