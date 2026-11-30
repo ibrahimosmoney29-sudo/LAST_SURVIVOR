@@ -73,13 +73,13 @@ func update_match(seconds_left: float, zone_radius: float, outside_zone: bool) -
 		if outside_zone:
 			status_label.text = "WARNING: RETURN TO THE SAFE AREA"
 		else:
-			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
+			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   ESC PAUSE"
 
 
 func set_reloading(active: bool) -> void:
 	is_reloading = active
 	if status_label:
-		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
+		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   ESC PAUSE"
 
 
 func show_pickup(message: String) -> void:
