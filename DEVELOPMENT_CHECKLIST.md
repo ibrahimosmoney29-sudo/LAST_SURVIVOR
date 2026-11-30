@@ -57,6 +57,7 @@ Status key:
 ## Phase 5 — World and environment
 - [x] Basic training ground
 - [x] Basic cover obstacles
+- [x] First reusable walk-in training building prefab
 - [ ] Original island terrain and landscape
 - [ ] Forests, vegetation, roads, and bridges
 - [ ] Buildings, interiors, and landmarks
