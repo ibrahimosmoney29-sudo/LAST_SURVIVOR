@@ -473,9 +473,14 @@ func _build_inventory_panel() -> void:
 	inventory_panel.size = Vector2(460, 600)
 	inventory_panel.custom_minimum_size = Vector2(460, 600)
 	inventory_panel.visible = false
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	inventory_panel.add_child(scroll)
 	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 12)
-	inventory_panel.add_child(column)
+	scroll.add_child(column)
 	var title := Label.new()
 	title.text = "SURVIVOR INVENTORY"
 	title.add_theme_font_size_override("font_size", 22)
