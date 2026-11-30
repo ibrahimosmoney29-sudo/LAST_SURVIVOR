@@ -33,6 +33,7 @@ var is_eliminated: bool = false
 
 
 func _ready() -> void:
+	_configure_input_actions()
 	ammo_in_magazine = magazine_size
 	current_health = maximum_health
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -81,23 +82,14 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
-	var move_input := Vector2.ZERO
-	if Input.is_key_pressed(KEY_A):
-		move_input.x -= 1.0
-	if Input.is_key_pressed(KEY_D):
-		move_input.x += 1.0
-	if Input.is_key_pressed(KEY_W):
-		move_input.y -= 1.0
-	if Input.is_key_pressed(KEY_S):
-		move_input.y += 1.0
-	move_input = move_input.normalized()
+	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 
 	var camera_basis: Basis = camera_pivot.global_transform.basis
 	var move_direction: Vector3 = camera_basis * Vector3(move_input.x, 0.0, move_input.y)
 	move_direction.y = 0.0
 	move_direction = move_direction.normalized()
 
-	var target_speed := sprint_speed if Input.is_key_pressed(KEY_SHIFT) else walk_speed
+	var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	var target_velocity := move_direction * target_speed
 	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
@@ -105,8 +97,10 @@ func _physics_process(delta: float) -> void:
 	if move_direction.length_squared() > 0.001:
 		body_visual.rotation.y = atan2(-move_direction.x, -move_direction.z)
 
-	if Input.is_key_pressed(KEY_SPACE) and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+	if Input.is_action_just_pressed("reload"):
+		_start_reload()
 
 	move_and_slide()
 
@@ -119,6 +113,7 @@ func _try_fire() -> void:
 		return
 
 	fire_timer = fire_rate
+	body_visual.rotation.y = camera_pivot.rotation.y
 	ammo_in_magazine -= 1
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 
@@ -187,3 +182,28 @@ func collect_pickup(pickup_kind: String, amount: int) -> bool:
 		return true
 
 	return false
+
+
+func _configure_input_actions() -> void:
+	_add_key_action("move_left", KEY_A)
+	_add_key_action("move_right", KEY_D)
+	_add_key_action("move_forward", KEY_W)
+	_add_key_action("move_back", KEY_S)
+	_add_key_action("jump", KEY_SPACE)
+	_add_key_action("sprint", KEY_SHIFT)
+	_add_key_action("reload", KEY_R)
+
+
+func _add_key_action(action_name: String, keycode: Key) -> void:
+	if not InputMap.has_action(action_name):
+		InputMap.add_action(action_name)
+
+	var key_event := InputEventKey.new()
+	key_event.physical_keycode = keycode
+	var already_mapped := false
+	for existing_event in InputMap.action_get_events(action_name):
+		if existing_event is InputEventKey and existing_event.physical_keycode == keycode:
+			already_mapped = true
+			break
+	if not already_mapped:
+		InputMap.action_add_event(action_name, key_event)
