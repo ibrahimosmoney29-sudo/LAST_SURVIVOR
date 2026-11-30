@@ -271,9 +271,18 @@ func build_shelter(builder: SurvivorController) -> void:
 		builder.inventory["cloth"] -= 3
 	builder.inventory_changed.emit()
 	var shelter_color := Color(0.34,0.25,0.16) if GameSession.selected_mode == "WILDERNESS" else Color(0.25,0.29,0.30)
-	var shelter := _make_box_prop(Vector3(5.5,2.8,5.5),builder.global_position+Vector3(0,1.4,-6),shelter_color)
-	shelter.name = "PlayerShelter"
-	builder.show_message("Shelter built. Your safe place is taking shape.")
+	var base := builder.global_position + Vector3(0.0, 0.0, -6.0)
+	var floor_piece := _make_box_prop(Vector3(5.5, 0.22, 5.5), base + Vector3(0.0, 0.11, 0.0), shelter_color)
+	floor_piece.name = "ShelterFloor"
+	var left_wall := _make_box_prop(Vector3(0.22, 2.6, 5.5), base + Vector3(-2.64, 1.4, 0.0), shelter_color)
+	left_wall.name = "ShelterLeftWall"
+	var right_wall := _make_box_prop(Vector3(0.22, 2.6, 5.5), base + Vector3(2.64, 1.4, 0.0), shelter_color)
+	right_wall.name = "ShelterRightWall"
+	var back_wall := _make_box_prop(Vector3(5.5, 2.6, 0.22), base + Vector3(0.0, 1.4, -2.64), shelter_color)
+	back_wall.name = "ShelterBackWall"
+	var roof_piece := _make_box_prop(Vector3(5.5, 0.22, 5.5), base + Vector3(0.0, 2.81, 0.0), shelter_color.darkened(0.12))
+	roof_piece.name = "ShelterRoof"
+	builder.show_message("Shelter built with an open entrance. Your safe place is ready.")
 
 func _build_hud() -> void:
 	hud = CanvasLayer.new()
