@@ -129,8 +129,12 @@ func _update_limb_animation(delta: float, is_moving: bool) -> void:
 		var swing := sin(animation_time) * swing_amount
 		left_leg.rotation.x = swing
 		right_leg.rotation.x = -swing
-		left_arm.rotation.x = -swing * 0.28
-		right_arm.rotation.x = swing * 0.28
+		if not is_aiming:
+			left_arm.rotation.x = -swing * 0.28
+			right_arm.rotation.x = swing * 0.28
+		else:
+			left_arm.rotation.x = move_toward(left_arm.rotation.x, 0.0, delta * 8.0)
+			right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 8.0)
 	else:
 		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 5.0)
 		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 5.0)
