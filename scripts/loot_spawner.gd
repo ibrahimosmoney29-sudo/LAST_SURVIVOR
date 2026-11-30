@@ -30,9 +30,9 @@ func _spawn_at(point_index: int) -> void:
 		push_error("LootSpawner: pickup scene root must be an Area3D.")
 		return
 
-	var is_health := randf() < 0.3
-	pickup.set("pickup_kind", "health" if is_health else "ammo")
-	pickup.set("amount", 35 if is_health else 48)
+	var is_medkit := randf() < 0.25
+	pickup.set("pickup_kind", "medkit" if is_medkit else "ammo")
+	pickup.set("amount", 1 if is_medkit else 48)
 	add_child(pickup)
 	pickup.global_position = spawn_points[point_index]
 	pickup.tree_exited.connect(_on_pickup_removed.bind(point_index), CONNECT_ONE_SHOT)
