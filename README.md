@@ -59,7 +59,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 
 ## Current testing status
 
-The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available to launch the project. Scene parsing, gameplay behavior, and performance therefore still require a test on the target PC. Report any errors from Godot's Output panel so they can be fixed.
+The files have been committed to GitHub. A static integrity pass checked all 14 scene files: declared resource counts match and all external scene resource paths resolve to files in the repository. This is not a Godot parser or runtime test. This environment does not have the Godot editor/runtime available to launch the project, so gameplay behavior and performance still require a test on the target PC. Report any errors from Godot's Output panel so they can be fixed.
 
 ## Development roadmap
 
