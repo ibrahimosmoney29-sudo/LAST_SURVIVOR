@@ -191,17 +191,65 @@ func _scatter_ruins() -> void:
 		_make_box_prop(Vector3(width, height, depth), Vector3(x, height * 0.5, z), Color(0.25, 0.28, 0.28))
 
 func _make_tree(pos: Vector3) -> void:
-	_make_box_prop(Vector3(0.8,5.0,0.8),pos+Vector3(0,2.5,0),Color(0.22,0.13,0.08))
-	var crown := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 2.3
-	mesh.height = 4.6
-	crown.mesh = mesh
-	crown.position = pos+Vector3(0,5.0,0)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.10,0.22,0.12)
-	crown.material_override = mat
-	add_child(crown)
+	# Layered foliage and tapered trunks create a more natural forest silhouette.
+	var trunk := StaticBody3D.new()
+	trunk.position = pos
+	var trunk_collision := CollisionShape3D.new()
+	var trunk_shape := CylinderShape3D.new()
+	trunk_shape.radius = 0.34
+	trunk_shape.height = 5.4
+	trunk_collision.shape = trunk_shape
+	trunk_collision.position.y = 2.7
+	trunk.add_child(trunk_collision)
+	var trunk_visual := MeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.19
+	trunk_mesh.bottom_radius = 0.39
+	trunk_mesh.height = 5.4
+	trunk_visual.mesh = trunk_mesh
+	trunk_visual.position.y = 2.7
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color(0.19, 0.105, 0.055)
+	bark.roughness = 1.0
+	trunk_visual.material_override = bark
+	trunk.add_child(trunk_visual)
+	add_child(trunk)
+
+	var branch_material := StandardMaterial3D.new()
+	branch_material.albedo_color = Color(0.22, 0.13, 0.07)
+	branch_material.roughness = 1.0
+	for side in [-1.0, 1.0]:
+		var branch := MeshInstance3D.new()
+		var branch_mesh := CylinderMesh.new()
+		branch_mesh.top_radius = 0.07
+		branch_mesh.bottom_radius = 0.13
+		branch_mesh.height = 2.2
+		branch.mesh = branch_mesh
+		branch.position = pos + Vector3(side * 0.62, 3.25, 0.0)
+		branch.rotation_degrees.z = side * -48.0
+		branch.material_override = branch_material
+		add_child(branch)
+
+	var foliage_tint := 0.88 + fposmod(absf(pos.x * 0.17 + pos.z * 0.31), 0.22)
+	var foliage_material := StandardMaterial3D.new()
+	foliage_material.albedo_color = Color(0.075, 0.19, 0.085) * foliage_tint
+	foliage_material.roughness = 1.0
+	var crown_positions := [
+		Vector3(0.0, 5.1, 0.0),
+		Vector3(-1.05, 4.65, 0.18),
+		Vector3(1.0, 4.7, -0.12),
+		Vector3(0.0, 5.65, -0.7)
+	]
+	for crown_position in crown_positions:
+		var crown := MeshInstance3D.new()
+		var crown_mesh := SphereMesh.new()
+		crown_mesh.radius = 1.85
+		crown_mesh.height = 3.5
+		crown.mesh = crown_mesh
+		crown.position = pos + crown_position
+		crown.scale = Vector3(1.12, 0.88, 1.08)
+		crown.material_override = foliage_material
+		add_child(crown)
 
 func _make_box_prop(size: Vector3,pos: Vector3,color: Color) -> StaticBody3D:
 	var body := StaticBody3D.new()
@@ -550,7 +598,7 @@ func _update_inventory() -> void:
 	if is_instance_valid(inventory_label):
 		var inv := player.inventory
 		inventory_label.text = "WOOD %d  STONE %d  BERRIES %d  WATER %d\nSCRAP %d  CLOTH %d  BANDAGES %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
-		var contents := inventory_panel.get_node_or_null("VBoxContainer/InventoryContents") if is_instance_valid(inventory_panel) else null
+		var contents := inventory_panel.get_node_or_null("ScrollContainer/VBoxContainer/InventoryContents") if is_instance_valid(inventory_panel) else null
 		if contents is Label:
 			contents.text = "Wood: %d\nStone: %d\nBerries: %d\nWater: %d\nScrap: %d\nCloth: %d\nBandages: %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
 	_update_objective()
