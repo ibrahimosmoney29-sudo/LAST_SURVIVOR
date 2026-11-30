@@ -2,6 +2,7 @@ extends CanvasLayer
 class_name SurvivorHUD
 
 var ammo_label: Label
+var weapon_label: Label
 var health_label: Label
 var medkit_label: Label
 var status_label: Label
@@ -31,9 +32,11 @@ func _ready() -> void:
 	medkit_label = _make_label("MEDKITS 0  |  Q USE", 15, Control.PRESET_TOP_LEFT, Vector2(24, 54), Vector2(240, 28))
 	match_label = _make_label("MATCH 05:00", 20, Control.PRESET_TOP_WIDE, Vector2(0, 20), Vector2(260, 34))
 	match_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	weapon_label = _make_label("ARC RIFLE  [1]", 15, Control.PRESET_BOTTOM_RIGHT, Vector2(-250, -106), Vector2(220, 28))
+	weapon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ammo_label = _make_label("24 / 096", 22, Control.PRESET_BOTTOM_RIGHT, Vector2(-190, -74), Vector2(160, 42))
 	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   Q MEDKIT   ESC PAUSE", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(720, 28))
+	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   1/2 WEAPON   Q MEDKIT   ESC PAUSE", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(720, 28))
 	pickup_label = _make_label("", 16, Control.PRESET_TOP_WIDE, Vector2(0, 64), Vector2(320, 28))
 	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	minimap = MiniMapDisplay.new()
@@ -64,6 +67,11 @@ func _make_label(value: String, font_size: int, preset: int, offset: Vector2, la
 func update_ammo(current: int, reserve: int) -> void:
 	if ammo_label:
 		ammo_label.text = "%02d / %03d" % [current, reserve]
+
+
+func update_weapon(value: String) -> void:
+	if weapon_label:
+		weapon_label.text = value + ("  [1]" if value == "ARC RIFLE" else "  [2]")
 
 
 func update_health(current: int, maximum: int) -> void:
