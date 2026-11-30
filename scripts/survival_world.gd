@@ -14,6 +14,7 @@ var shelter_built := false
 var campfire: Node3D
 var campfire_light: OmniLight3D
 var campfire_time := 0.0
+var death_overlay: Control
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var weather_label: Label
@@ -38,6 +39,7 @@ func _ready() -> void:
 	player.inventory_changed.connect(_update_inventory)
 	player.message_changed.connect(_show_message)
 	player.inventory_toggle_requested.connect(_toggle_inventory)
+	player.survivor_died.connect(_show_death_screen)
 	_build_hud()
 	_update_stats()
 	_update_inventory()
@@ -427,6 +429,43 @@ func _build_hud() -> void:
 	message_label.add_theme_font_size_override("font_size",18)
 	hud.add_child(message_label)
 
+
+func _show_death_screen() -> void:
+	if is_instance_valid(death_overlay):
+		return
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	death_overlay = Control.new()
+	death_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	death_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	var shade := ColorRect.new()
+	shade.color = Color(0.015, 0.025, 0.025, 0.88)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	death_overlay.add_child(shade)
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_CENTER)
+	column.position = Vector2(-210, -95)
+	column.size = Vector2(420, 190)
+	column.add_theme_constant_override("separation", 18)
+	death_overlay.add_child(column)
+	var title := Label.new()
+	title.text = "JOURNEY ENDED"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 32)
+	column.add_child(title)
+	var detail := Label.new()
+	detail.text = "Your supplies ran out. Prepare for another attempt."
+	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(detail)
+	var menu_button := Button.new()
+	menu_button.text = "RETURN TO MAIN MENU"
+	menu_button.custom_minimum_size = Vector2(300, 54)
+	menu_button.pressed.connect(_return_to_menu)
+	column.add_child(menu_button)
+	hud.add_child(death_overlay)
+
+func _return_to_menu() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func _build_inventory_panel() -> void:
 	inventory_panel = PanelContainer.new()
