@@ -77,7 +77,7 @@ Status key:
 ## Phase 6 — Opponents and match flow
 - [x] Simple moving patrol target for aim-tracking practice
 - [x] First reusable training opponent with detection, approach, and timed game-damage behavior
-- [x] Basic opponent decision loop (approach, hold range, disengage)
+- [x] Basic opponent decision loop (approach, hold range, line-of-sight attack)
 - [ ] Navigation around complex obstacles and cover
 - [ ] Match preparation and start sequence
 - [ ] Aircraft/parachute entry sequence
