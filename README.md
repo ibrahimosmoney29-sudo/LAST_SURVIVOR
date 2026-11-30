@@ -13,7 +13,8 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Hitscan practice firing with center-screen reticle
 - Right-mouse over-shoulder aiming with a closer camera field of view
 - Magazine and reserve ammunition, plus timed reload using R
-- Three practice targets with hit feedback
+- Three stationary practice targets with hit feedback
+- One moving patrol target for tracking practice
 - Training ground with solid cover obstacles and a walk-in building
 - HUD with health, ammunition, match clock, and safe-zone readout
 - Player health and elimination state
