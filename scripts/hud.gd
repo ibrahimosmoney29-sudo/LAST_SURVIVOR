@@ -1,7 +1,10 @@
 extends CanvasLayer
 
 var ammo_label: Label
+var health_label: Label
 var status_label: Label
+var match_label: Label
+var pickup_label: Label
 
 
 func _ready() -> void:
@@ -16,24 +19,26 @@ func _ready() -> void:
 	reticle.size = Vector2(24, 36)
 	add_child(reticle)
 
-	ammo_label = Label.new()
-	ammo_label.text = "24 / 96"
-	ammo_label.add_theme_font_size_override("font_size", 22)
-	ammo_label.add_theme_color_override("font_color", Color(0.94, 0.97, 1.0, 1.0))
-	ammo_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	ammo_label.position = Vector2(-190, -74)
-	ammo_label.size = Vector2(160, 42)
+	health_label = _make_label("HEALTH 100 / 100", 20, Control.PRESET_TOP_LEFT, Vector2(24, 22), Vector2(240, 34))
+	match_label = _make_label("MATCH 05:00", 20, Control.PRESET_TOP_WIDE, Vector2(0, 20), Vector2(260, 34))
+	match_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ammo_label = _make_label("24 / 096", 22, Control.PRESET_BOTTOM_RIGHT, Vector2(-190, -74), Vector2(160, 42))
 	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	add_child(ammo_label)
+	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(560, 28))
+	pickup_label = _make_label("", 16, Control.PRESET_TOP_WIDE, Vector2(0, 64), Vector2(320, 28))
+	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	status_label = Label.new()
-	status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
-	status_label.add_theme_font_size_override("font_size", 14)
-	status_label.add_theme_color_override("font_color", Color(0.9, 0.93, 0.88, 0.9))
-	status_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	status_label.position = Vector2(24, -42)
-	status_label.size = Vector2(520, 28)
-	add_child(status_label)
+
+func _make_label(value: String, font_size: int, preset: Control.LayoutPreset, offset: Vector2, label_size: Vector2) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", Color(0.94, 0.97, 0.91, 0.96))
+	label.set_anchors_and_offsets_preset(preset)
+	label.position = offset
+	label.size = label_size
+	add_child(label)
+	return label
 
 
 func update_ammo(current: int, reserve: int) -> void:
@@ -41,6 +46,37 @@ func update_ammo(current: int, reserve: int) -> void:
 		ammo_label.text = "%02d / %03d" % [current, reserve]
 
 
+func update_health(current: int, maximum: int) -> void:
+	if health_label:
+		health_label.text = "HEALTH  %03d / %03d" % [current, maximum]
+
+
+func update_match(seconds_left: float, zone_radius: float, outside_zone: bool) -> void:
+	if match_label:
+		var total_seconds := maxi(0, int(ceil(seconds_left)))
+		var minutes := int(total_seconds / 60)
+		var seconds := total_seconds % 60
+		match_label.text = "MATCH  %02d:%02d   |   ZONE %.0fm" % [minutes, seconds, zone_radius]
+	if status_label and not status_label.text.begins_with("RELOADING"):
+		if outside_zone:
+			status_label.text = "WARNING: RETURN TO THE SAFE AREA"
+		else:
+			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
+
+
 func set_reloading(active: bool) -> void:
 	if status_label:
 		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
+
+
+func show_pickup(message: String) -> void:
+	if pickup_label:
+		pickup_label.text = message
+
+
+func show_end_state(message: String) -> void:
+	if status_label:
+		status_label.text = message
+		status_label.add_theme_font_size_override("font_size", 24)
+	if match_label:
+		match_label.text = "MATCH ENDED"
