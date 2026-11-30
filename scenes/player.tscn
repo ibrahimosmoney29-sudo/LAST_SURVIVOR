@@ -83,6 +83,19 @@ rotation_degrees = Vector3(0, 0, 12)
 mesh = SubResource("Limb_mesh")
 surface_material_override/0 = SubResource("Material_player")
 
+[node name="BlasterVisual" type="Node3D" parent="BodyVisual"]
+position = Vector3(0.42, 1.08, -0.34)
+
+[node name="Body" type="MeshInstance3D" parent="BodyVisual/BlasterVisual"]
+mesh = SubResource("Blaster_body")
+surface_material_override/0 = SubResource("Blaster_material")
+
+[node name="Grip" type="MeshInstance3D" parent="BodyVisual/BlasterVisual"]
+position = Vector3(0, -0.16, 0.12)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("Blaster_grip")
+surface_material_override/0 = SubResource("Blaster_material")
+
 [node name="CameraPivot" type="Node3D" parent="."]
 position = Vector3(0, 1.45, 0)
 
@@ -93,16 +106,3 @@ margin = 0.2
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 current = true
 fov = 75.0
-
-[node name="BlasterVisual" type="Node3D" parent="CameraPivot/SpringArm3D/Camera3D"]
-position = Vector3(0.38, -0.32, -0.72)
-
-[node name="Body" type="MeshInstance3D" parent="CameraPivot/SpringArm3D/Camera3D/BlasterVisual"]
-mesh = SubResource("Blaster_body")
-surface_material_override/0 = SubResource("Blaster_material")
-
-[node name="Grip" type="MeshInstance3D" parent="CameraPivot/SpringArm3D/Camera3D/BlasterVisual"]
-position = Vector3(0, -0.16, 0.12)
-rotation_degrees = Vector3(-12, 0, 0)
-mesh = SubResource("Blaster_grip")
-surface_material_override/0 = SubResource("Blaster_material")
