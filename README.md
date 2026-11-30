@@ -16,7 +16,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Three stationary practice targets with hit feedback
 - One moving patrol target for tracking practice
 - Training ground with solid cover obstacles and a walk-in building
-- HUD with health, ammunition, match clock, and safe-zone readout
+- HUD with health, ammunition, match clock, safe-zone readout, and a tactical minimap
 - Player health and elimination state
 - Collectible health and ammunition supplies with automatic respawning loot locations
 - A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
