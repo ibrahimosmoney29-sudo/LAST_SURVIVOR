@@ -4,6 +4,7 @@ class_name SurvivorController
 signal stats_changed
 signal inventory_changed
 signal message_changed(text: String)
+signal inventory_toggle_requested
 
 @export var walk_speed := 5.2
 @export var sprint_speed := 7.6
@@ -68,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_E: _interact()
+			KEY_I: inventory_toggle_requested.emit()
 			KEY_1: _consume("berries", "hunger", 28.0)
 			KEY_2: _consume("water", "thirst", 35.0)
 			KEY_B: _build_shelter()
