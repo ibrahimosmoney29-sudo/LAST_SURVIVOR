@@ -25,6 +25,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Building a basic shelter from separate floor, wall, and roof pieces (B)
 - Building a campfire (V); resting nearby speeds up stamina recovery
 - A guided first objective that tracks supplies gathered and shelter completion
+- A game-over screen with a return-to-menu button when survival needs reach zero
 - Save player position, needs, health, stamina, and inventory (F5)
 - Toggle a detailed inventory and crafting reference panel (I)
 - Mode-specific resource types, scattered pickups, and environment dressing
