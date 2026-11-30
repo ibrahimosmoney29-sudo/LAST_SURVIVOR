@@ -27,7 +27,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - A guided first objective that tracks supplies gathered and shelter completion
 - A game-over screen with a return-to-menu button when survival needs reach zero
 - Save player position, needs, health, stamina, and inventory (F5)
-- Toggle a detailed inventory and crafting reference panel (I)
+- Toggle a detailed inventory with clickable food, water, healing, crafting, shelter, and campfire actions (I)
 - Mode-specific resource types, scattered pickups, and environment dressing
 - Continuous day/night cycle and dynamic weather (clear skies, fog, and rain) with changing sunlight and sky brightness
 - Expanded procedural forest and abandoned-ruin scenery
