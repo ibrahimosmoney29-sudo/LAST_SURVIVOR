@@ -6,6 +6,7 @@ var status_label: Label
 var match_label: Label
 var pickup_label: Label
 var is_reloading: bool = false
+var pickup_message_timer: Timer
 
 
 func _ready() -> void:
@@ -28,6 +29,11 @@ func _ready() -> void:
 	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(560, 28))
 	pickup_label = _make_label("", 16, Control.PRESET_TOP_WIDE, Vector2(0, 64), Vector2(320, 28))
 	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pickup_message_timer = Timer.new()
+	pickup_message_timer.one_shot = true
+	pickup_message_timer.wait_time = 2.2
+	pickup_message_timer.timeout.connect(_clear_pickup_message)
+	add_child(pickup_message_timer)
 
 
 func _make_label(value: String, font_size: int, preset: int, offset: Vector2, label_size: Vector2) -> Label:
@@ -74,6 +80,12 @@ func set_reloading(active: bool) -> void:
 func show_pickup(message: String) -> void:
 	if pickup_label:
 		pickup_label.text = message
+		pickup_message_timer.start()
+
+
+func _clear_pickup_message() -> void:
+	if pickup_label:
+		pickup_label.text = ""
 
 
 func show_end_state(message: String) -> void:
