@@ -309,6 +309,9 @@ func _update_inventory() -> void:
 	if is_instance_valid(inventory_label):
 		var inv := player.inventory
 		inventory_label.text = "WOOD %d  STONE %d  BERRIES %d  WATER %d\nSCRAP %d  CLOTH %d  BANDAGES %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
+		var contents := inventory_panel.get_node_or_null("VBoxContainer/InventoryContents") if is_instance_valid(inventory_panel) else null
+		if contents is Label:
+			contents.text = "Wood: %d\nStone: %d\nBerries: %d\nWater: %d\nScrap: %d\nCloth: %d\nBandages: %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
 
 func _show_message(value: String) -> void:
 	if is_instance_valid(message_label):
