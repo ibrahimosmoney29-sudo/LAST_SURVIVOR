@@ -31,7 +31,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Mode-specific resource types, scattered pickups, and environment dressing
 - Continuous day/night cycle and dynamic weather (clear skies, fog, and rain) with changing sunlight and sky brightness
 - Expanded procedural forest and abandoned-ruin scenery, including layered trees with tapered trunks, branches, and varied foliage tones
-- Compatibility renderer for modest PC hardware
+- High-fidelity Forward+ rendering with procedural sky, filmic tone mapping, screen-space ambient occlusion, screen-space indirect lighting, glow, volumetric fog, and enhanced directional shadows
 
 ## Controls
 
@@ -60,6 +60,6 @@ The files have been committed to GitHub, but this environment does not have the 
 
 ## Performance
 
-The project uses Godot's Compatibility renderer and intentionally simple geometry as a starting point for PCs with integrated graphics and 8 GB RAM. Actual frame rate still needs to be checked on the target PC.
+The project now targets Godot's Forward+ renderer and prioritises visual quality over low-end performance. This enables advanced lighting, ambient occlusion, indirect lighting, glow, volumetric fog, and higher-quality shadows. A Vulkan-capable graphics device is required; compatibility with the target PC still needs to be checked.
 
 All game code and artwork should be original or properly licensed. LAST_SURVIVOR is an independent project and is not affiliated with any existing game publisher.
