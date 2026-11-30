@@ -17,7 +17,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - HUD with health, ammunition, match clock, and safe-zone readout
 - Player health and elimination state
 - Collectible health and ammunition supplies
-- A shrinking safe-zone training mechanic that damages the player outside the safe area
+- A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
 - Escape releases the mouse; left-click recaptures it
 
 ## Requirements
