@@ -5,5 +5,5 @@ extends Node3D
 
 
 func _ready() -> void:
-	player.ammo_changed.connect(hud.update_ammo)
-	player.reload_state_changed.connect(hud.set_reloading)
+	player.connect("ammo_changed", Callable(hud, "update_ammo"))
+	player.connect("reload_state_changed", Callable(hud, "set_reloading"))
