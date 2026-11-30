@@ -30,7 +30,7 @@ func _ready() -> void:
 	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
-func _make_label(value: String, font_size: int, preset: Control.LayoutPreset, offset: Vector2, label_size: Vector2) -> Label:
+func _make_label(value: String, font_size: int, preset: int, offset: Vector2, label_size: Vector2) -> Label:
 	var label := Label.new()
 	label.text = value
 	label.add_theme_font_size_override("font_size", font_size)
