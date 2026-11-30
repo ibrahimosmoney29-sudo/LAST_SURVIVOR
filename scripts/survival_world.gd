@@ -16,6 +16,7 @@ var rain_particles: GPUParticles3D
 var weather_state := 0
 var weather_timer := 0.0
 var world_clock := 7.0
+var world_elapsed_seconds := 0.0
 const DAY_LENGTH_SECONDS := 720.0
 const WEATHER_NAMES := ["CLEAR", "FOG", "RAIN"]
 const WEATHER_DURATION := 150.0
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_show_message("Explore, gather, and make a safe place.")
 
 func _process(delta: float) -> void:
+	world_elapsed_seconds += delta
 	world_clock = fmod(world_clock + (delta * 24.0 / DAY_LENGTH_SECONDS), 24.0)
 	var daylight := clampf(sin((world_clock - 6.0) / 12.0 * PI), 0.0, 1.0)
 	var weather_light := [1.0, 0.68, 0.48][weather_state]
@@ -61,7 +63,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(clock_label):
 		var hour := int(world_clock)
 		var minute := int((world_clock - float(hour)) * 60.0)
-		clock_label.text = "%02d:%02d  |  DAY %d" % [hour, minute, int(Time.get_ticks_msec() / 1000.0 / DAY_LENGTH_SECONDS) + 1]
+		clock_label.text = "%02d:%02d  |  DAY %d" % [hour, minute, int(world_elapsed_seconds / DAY_LENGTH_SECONDS) + 1]
 	if is_instance_valid(weather_label):
 		weather_label.text = "WEATHER  /  " + WEATHER_NAMES[weather_state]
 
@@ -227,6 +229,20 @@ func _spawn_resources() -> void:
 		]
 	for item in spots:
 		_create_resource(item[0],str(item[1]),int(item[2]))
+	_scatter_resources()
+
+func _scatter_resources() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 271828 if GameSession.selected_mode == "WILDERNESS" else 314159
+	var resource_types := ["wood", "stone", "berries", "water"] if GameSession.selected_mode == "WILDERNESS" else ["scrap", "cloth", "berries", "water"]
+	for i in range(34):
+		var x := rng.randf_range(-76.0, 76.0)
+		var z := rng.randf_range(-76.0, 76.0)
+		if Vector2(x, z).length() < 15.0:
+			continue
+		var kind: String = resource_types[rng.randi_range(0, resource_types.size() - 1)]
+		var amount := rng.randi_range(2, 5)
+		_create_resource(Vector3(x, 0.0, z), kind, amount)
 
 func _create_resource(pos: Vector3,kind: String,amount: int) -> void:
 	var node := StaticBody3D.new()
