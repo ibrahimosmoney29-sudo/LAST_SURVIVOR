@@ -1,0 +1,116 @@
+# LAST_SURVIVOR — Master Development Checklist
+
+Project direction selected:
+- Camera: third-person only
+- Visual style: realistic tactical
+- Planned modes: solo and squads
+
+Status key:
+- [x] Code/art added to the repository (not automatically proof of testing)
+- [ ] Not completed
+- [!] Requires testing or review on the target PC
+
+## Phase 1 — Project foundation
+- [x] Create GitHub repository and Godot project
+- [x] Configure Godot Compatibility renderer
+- [x] Create main and player scenes
+- [x] Add a third-person player controller
+- [x] Add a training environment and cover
+- [!] Import and run the current project in Godot
+- [ ] Fix any import, parser, or runtime errors discovered
+
+## Phase 2 — Player and camera
+- [x] Basic WASD movement, sprint, and jump
+- [x] Mouse-look third-person camera
+- [x] Basic low-poly survivor assembled from meshes
+- [x] Third-person-visible weapon placeholder
+- [ ] Professional original character model and rig
+- [ ] Walk, run, jump, land, and idle animations
+- [ ] Crouch and movement transitions
+- [ ] Camera smoothing, collision, and shoulder positioning
+- [ ] Character customization
+
+## Phase 3 — Weapon and combat gameplay
+- [x] Basic hitscan firing
+- [x] Magazine and reserve ammunition
+- [x] Timed reload
+- [x] Target hit feedback
+- [ ] Final original weapon models
+- [ ] Aim/zoom behavior appropriate for third-person camera
+- [ ] Weapon switching and weapon categories
+- [ ] Recoil, muzzle flash, impact feedback, and audio
+- [ ] Reload and firing animations
+- [ ] Weapon attachments and balancing
+
+## Phase 4 — Survival systems
+- [x] Player health
+- [x] Player elimination state
+- [x] Health and ammunition pickups
+- [x] Shrinking safe-zone training mechanic
+- [x] HUD health, ammo, match clock, and zone readout
+- [ ] Visual safe-zone boundary and map indicator
+- [ ] Match start and end flow
+- [ ] Loot spawning and inventory
+- [ ] Equipment and healing item variety
+
+## Phase 5 — World and environment
+- [x] Basic training ground
+- [x] Basic cover obstacles
+- [ ] Original island terrain and landscape
+- [ ] Forests, vegetation, roads, and bridges
+- [ ] Buildings, interiors, and landmarks
+- [ ] Environment props and lighting polish
+- [ ] Level-of-detail and occlusion optimization
+
+## Phase 6 — Opponents and match flow
+- [ ] Non-player opponent behavior for game testing
+- [ ] Opponent navigation and basic decision logic
+- [ ] Match preparation and start sequence
+- [ ] Aircraft/parachute entry sequence
+- [ ] Solo match rules
+- [ ] Squad match rules and teammate systems
+- [ ] Spectating and results screens
+
+## Phase 7 — Menus and presentation
+- [ ] Main menu and lobby
+- [ ] Character and equipment screens
+- [ ] Settings and graphics options
+- [ ] Loading and results screens
+- [ ] Original sound, music, and UI feedback
+- [ ] Accessibility and control options
+
+## Phase 8 — Multiplayer
+- [ ] Choose networking architecture and hosting approach
+- [ ] Server-authoritative match simulation
+- [ ] Player movement and state synchronization
+- [ ] Matchmaking and lobby flow
+- [ ] Solo and squad session handling
+- [ ] Reconnection and network failure handling
+- [ ] Multiplayer security and load testing
+
+## Phase 9 — Optimization and quality assurance
+- [ ] Test on the target PC and record frame rate
+- [ ] Profile CPU, GPU, and memory use
+- [ ] Add quality presets for modest hardware
+- [ ] Optimize models, materials, textures, and scene complexity
+- [ ] Fix all known crashes and gameplay bugs
+- [ ] Test complete matches repeatedly
+
+## Phase 10 — Windows release
+- [ ] Export a Windows build
+- [ ] Test the exported build outside the Godot editor
+- [ ] Package the complete game
+- [ ] Prepare installation and update instructions
+
+## Work that requires the user's PC
+- [ ] Download and install Godot 4 Standard
+- [ ] Import the project and run it
+- [ ] Send screenshots or exact Output-panel errors
+- [ ] Report FPS and performance on the PC
+- [ ] Review controls, character look, and map design
+- [ ] Test later builds and multiplayer with other players
+- [ ] Arrange hosting/accounts if online multiplayer is approved
+
+## Current milestone note
+
+The repository contains a coded prototype for movement, camera, firing, targets, ammo, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
