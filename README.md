@@ -20,7 +20,8 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Player health and elimination state
 - Collectible health and ammunition supplies with automatic respawning loot locations
 - A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
-- Escape releases the mouse; left-click recaptures it
+- Escape opens the pause menu; resume, restart, or quit from the menu
+- The HUD displays the main movement and aiming controls
 
 ## Requirements
 
