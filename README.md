@@ -30,7 +30,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Toggle a detailed inventory with clickable food, water, healing, crafting, shelter, and campfire actions (I)
 - Mode-specific resource types, scattered pickups, and environment dressing
 - Continuous day/night cycle and dynamic weather (clear skies, fog, and rain) with changing sunlight and sky brightness
-- Expanded procedural forest and abandoned-ruin scenery
+- Expanded procedural forest and abandoned-ruin scenery, including layered trees with tapered trunks, branches, and varied foliage tones
 - Compatibility renderer for modest PC hardware
 
 ## Controls
@@ -54,7 +54,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 
 ## Important status
 
-This is a **playable foundation**, not a finished commercial game. The world props and character are procedural placeholders. The two modes currently share the same core survival loop, with different scenery and resources. Advanced crafting trees, proper animated character models, detailed terrain, wildlife, story missions, sound, and expanded building are future work.
+This is a **playable foundation**, not a finished commercial game. The world props and character are still procedural assets; the forest tree shapes have been improved, but they are not yet final high-detail art. The two modes currently share the same core survival loop, with different scenery and resources. Advanced crafting trees, proper animated character models, detailed terrain, wildlife, story missions, sound, and expanded building are future work.
 
 The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available. The project has **not** been launched or runtime-tested here. Please import it into Godot and report any errors from the Output panel so they can be corrected.
 
