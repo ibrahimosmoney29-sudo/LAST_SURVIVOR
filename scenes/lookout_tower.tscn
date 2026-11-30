@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+[sub_resource type="BoxShape3D" id="PostShape"]
+size = Vector3(0.35, 5.0, 0.35)
+[sub_resource type="BoxMesh" id="PostMesh"]
+size = Vector3(0.35, 5.0, 0.35)
+[sub_resource type="BoxShape3D" id="DeckShape"]
+size = Vector3(5.0, 0.35, 5.0)
+[sub_resource type="BoxMesh" id="DeckMesh"]
+size = Vector3(5.0, 0.35, 5.0)
+[node name="LookoutTower" type="Node3D"]
+[node name="Post_NW" type="StaticBody3D" parent="."]
+position = Vector3(-2.2, 2.5, -2.2)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_NW"]
+shape = SubResource("PostShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Post_NW"]
+mesh = SubResource("PostMesh")
+[node name="Post_NE" type="StaticBody3D" parent="."]
+position = Vector3(2.2, 2.5, -2.2)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_NE"]
+shape = SubResource("PostShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Post_NE"]
+mesh = SubResource("PostMesh")
+[node name="Post_SW" type="StaticBody3D" parent="."]
+position = Vector3(-2.2, 2.5, 2.2)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_SW"]
+shape = SubResource("PostShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Post_SW"]
+mesh = SubResource("PostMesh")
+[node name="Post_SE" type="StaticBody3D" parent="."]
+position = Vector3(2.2, 2.5, 2.2)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_SE"]
+shape = SubResource("PostShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Post_SE"]
+mesh = SubResource("PostMesh")
+[node name="UpperPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, 5.05, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperPlatform"]
+shape = SubResource("DeckShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UpperPlatform"]
+mesh = SubResource("DeckMesh")
