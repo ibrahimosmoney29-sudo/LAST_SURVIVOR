@@ -1,6 +1,8 @@
-# LAST_SURVIVOR
+# AFTERLAND
 
-A third-person survival game prototype made with Godot 4. The project now has two selectable survival settings: Wilderness Survival and Apocalypse Survival. The focus is exploration, gathering, crafting, managing survival needs, and building a shelter rather than shooting.
+**Survive. Adapt. Rebuild.**
+
+A third-person survival game made with Godot 4. AFTERLAND has two selectable survival settings: Wilderness Survival and Apocalypse Survival. The focus is exploration, gathering, crafting, managing survival needs, and building a shelter rather than shooting.
 
 ## Play
 
@@ -58,8 +60,8 @@ This is a **playable foundation**, not a finished commercial game. The world pro
 
 The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available. The project has **not** been launched or runtime-tested here. Please import it into Godot and report any errors from the Output panel so they can be corrected.
 
-## Performance
+## Visual direction
 
-The project now targets Godot's Forward+ renderer and prioritises visual quality over low-end performance. This enables advanced lighting, ambient occlusion, indirect lighting, glow, volumetric fog, and higher-quality shadows. A Vulkan-capable graphics device is required; compatibility with the target PC still needs to be checked.
+AFTERLAND prioritises ambitious visual quality using Godot's Forward+ renderer, including advanced lighting, ambient occlusion, indirect lighting, glow, volumetric fog, and higher-quality shadows. A Vulkan-capable graphics device is required; compatibility with the target PC still needs to be checked.
 
-All game code and artwork should be original or properly licensed. LAST_SURVIVOR is an independent project and is not affiliated with any existing game publisher.
+All game code and artwork should be original or properly licensed. AFTERLAND is an independent project and is not affiliated with any existing game publisher.
