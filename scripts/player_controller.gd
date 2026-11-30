@@ -34,6 +34,9 @@ func _ready() -> void:
 	_configure_inputs()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
+	var old_weapon := get_node_or_null("BodyVisual/BlasterVisual")
+	if old_weapon:
+		old_weapon.visible = false
 	var saved := GameSession.load_player()
 	if not saved.is_empty() and str(saved.get("mode", "")) == GameSession.selected_mode:
 		var p: Array = saved.get("position", [0.0, 0.1, 8.0])
