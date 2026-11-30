@@ -13,7 +13,7 @@ func _ready() -> void:
 	_build_ground()
 	_build_landmarks()
 	_spawn_resources()
-	player = PLAYER_SCENE.instantiate()
+	player = PLAYER_SCENE.instantiate() as SurvivorController
 	player.position = Vector3(0, 0.1, 8)
 	add_child(player)
 	player.stats_changed.connect(_update_stats)
