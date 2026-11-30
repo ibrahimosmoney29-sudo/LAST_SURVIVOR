@@ -7,6 +7,11 @@ var hud: CanvasLayer
 var message_label: Label
 var stats_label: Label
 var inventory_label: Label
+var clock_label: Label
+var world_environment: WorldEnvironment
+var sun: DirectionalLight3D
+var world_clock := 7.0
+const DAY_LENGTH_SECONDS := 720.0
 
 func _ready() -> void:
 	_build_environment()
@@ -24,8 +29,25 @@ func _ready() -> void:
 	_update_inventory()
 	_show_message("Explore, gather, and make a safe place.")
 
+func _process(delta: float) -> void:
+	world_clock = fmod(world_clock + (delta * 24.0 / DAY_LENGTH_SECONDS), 24.0)
+	var daylight := clampf(sin((world_clock - 6.0) / 12.0 * PI), 0.0, 1.0)
+	if is_instance_valid(sun):
+		sun.rotation_degrees.x = world_clock / 24.0 * 360.0 - 90.0
+		sun.light_energy = 0.12 + daylight * 1.05
+	if is_instance_valid(world_environment) and world_environment.environment:
+		world_environment.environment.ambient_light_energy = 0.22 + daylight * 0.55
+		var night_color := Color(0.025, 0.045, 0.09)
+		var day_color := Color(0.43, 0.59, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36, 0.40, 0.41)
+		world_environment.environment.background_color = night_color.lerp(day_color, daylight)
+	if is_instance_valid(clock_label):
+		var hour := int(world_clock)
+		var minute := int((world_clock - float(hour)) * 60.0)
+		clock_label.text = "%02d:%02d  |  DAY %d" % [hour, minute, int(Time.get_ticks_msec() / 1000.0 / DAY_LENGTH_SECONDS) + 1]
+
 func _build_environment() -> void:
-	var world_env := WorldEnvironment.new()
+	world_environment = WorldEnvironment.new()
+	var world_env := world_environment
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.43,0.59,0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36,0.40,0.41)
@@ -37,7 +59,7 @@ func _build_environment() -> void:
 	env.fog_density = 0.0015
 	world_env.environment = env
 	add_child(world_env)
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -28, 0)
 	sun.light_energy = 1.15
 	sun.shadow_enabled = true
@@ -69,10 +91,35 @@ func _build_landmarks() -> void:
 		for p in [Vector3(-18,0,-16),Vector3(22,0,-22),Vector3(-34,0,20),Vector3(36,0,25),Vector3(4,0,-42),Vector3(-48,0,-34),Vector3(48,0,-38)]:
 			_make_tree(p)
 		_make_box_prop(Vector3(7,2.5,6),Vector3(0,1.25,-34),Color(0.35,0.27,0.18))
+		_scatter_forest()
 	else:
 		for i in range(5):
 			_make_box_prop(Vector3(8,5,8),Vector3(-34+i*17,2.5,-25-(i%2)*13),Color(0.29,0.31,0.30))
 		_make_box_prop(Vector3(18,0.35,5),Vector3(0,0.18,-5),Color(0.22,0.24,0.23))
+		_scatter_ruins()
+
+func _scatter_forest() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41827
+	for i in range(52):
+		var x := rng.randf_range(-78.0, 78.0)
+		var z := rng.randf_range(-78.0, 78.0)
+		if Vector2(x, z).length() < 13.0 or (absf(x) < 9.0 and z < -24.0):
+			continue
+		_make_tree(Vector3(x, 0.0, z))
+
+func _scatter_ruins() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9137
+	for i in range(24):
+		var x := rng.randf_range(-78.0, 78.0)
+		var z := rng.randf_range(-72.0, 72.0)
+		if Vector2(x, z).length() < 17.0:
+			continue
+		var width := rng.randf_range(3.0, 7.0)
+		var height := rng.randf_range(2.0, 6.5)
+		var depth := rng.randf_range(3.0, 7.0)
+		_make_box_prop(Vector3(width, height, depth), Vector3(x, height * 0.5, z), Color(0.25, 0.28, 0.28))
 
 func _make_tree(pos: Vector3) -> void:
 	_make_box_prop(Vector3(0.8,5.0,0.8),pos+Vector3(0,2.5,0),Color(0.22,0.13,0.08))
@@ -179,6 +226,12 @@ func _build_hud() -> void:
 	panel.position = Vector2(18,18)
 	panel.size = Vector2(390,158)
 	hud.add_child(panel)
+	clock_label = Label.new()
+	clock_label.position = Vector2(1020, 24)
+	clock_label.size = Vector2(230, 30)
+	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	clock_label.add_theme_font_size_override("font_size", 18)
+	hud.add_child(clock_label)
 	var heading := Label.new()
 	heading.position = Vector2(32,24)
 	heading.text = "LAST_SURVIVOR  /  "+("WILDERNESS" if GameSession.selected_mode=="WILDERNESS" else "AFTER THE FALL")
