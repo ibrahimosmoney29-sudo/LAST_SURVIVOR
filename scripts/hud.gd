@@ -136,8 +136,8 @@ func _create_pause_menu() -> void:
 
 	var panel := PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-180, -145)
-	panel.size = Vector2(360, 290)
+	panel.position = Vector2(-180, -170)
+	panel.size = Vector2(360, 340)
 	pause_overlay.add_child(panel)
 
 	var layout := VBoxContainer.new()
