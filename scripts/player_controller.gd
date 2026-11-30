@@ -19,6 +19,7 @@ var inventory: Dictionary = {"wood": 0, "stone": 0, "berries": 0, "water": 0, "s
 var gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var camera_pitch := deg_to_rad(-12.0)
 var needs_tick := 0.0
+var hud_tick := 0.0
 var is_dead := false
 var animation_time := 0.0
 
@@ -97,6 +98,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 4.5
 	_update_animation(delta, move_input.length_squared() > 0.01)
 	move_and_slide()
+	hud_tick += delta
+	if hud_tick >= 0.25:
+		hud_tick = 0.0
+		stats_changed.emit()
 	needs_tick += delta
 	if needs_tick >= 5.0:
 		needs_tick = 0.0
