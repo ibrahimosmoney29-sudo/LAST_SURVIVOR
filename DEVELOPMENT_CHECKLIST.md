@@ -52,7 +52,7 @@ Status key:
 - [x] Shrinking safe-zone training mechanic
 - [x] HUD health, ammo, match clock, and zone readout
 - [x] Visible shrinking safe-zone boundary
-- [ ] Full map indicator
+- [x] Tactical minimap with player and safe-zone markers
 - [ ] Match start and end flow
 - [x] Basic respawning health/ammo loot spawning
 - [ ] Full loot inventory and equipment
