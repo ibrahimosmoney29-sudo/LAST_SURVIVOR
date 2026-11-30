@@ -197,7 +197,7 @@ func _build_hud() -> void:
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.position = Vector2(20,-42)
 	controls.size = Vector2(1000,30)
-	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   B build shelter   F5 save   ESC release mouse"
+	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   C craft bandage   3 heal   B build shelter   F5 save"
 	controls.add_theme_color_override("font_color",Color(0.95,0.95,0.88))
 	hud.add_child(controls)
 	message_label = Label.new()
@@ -215,7 +215,7 @@ func _update_stats() -> void:
 func _update_inventory() -> void:
 	if is_instance_valid(inventory_label):
 		var inv := player.inventory
-		inventory_label.text = "WOOD %d  STONE %d  BERRIES %d  WATER %d\nSCRAP %d  CLOTH %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0)]
+		inventory_label.text = "WOOD %d  STONE %d  BERRIES %d  WATER %d\nSCRAP %d  CLOTH %d  BANDAGES %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
 
 func _show_message(value: String) -> void:
 	if is_instance_valid(message_label):
