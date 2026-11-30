@@ -155,6 +155,12 @@ func _create_pause_menu() -> void:
 	restart_button.pressed.connect(_restart_game)
 	layout.add_child(restart_button)
 
+	var menu_button := Button.new()
+	menu_button.text = "MAIN MENU"
+	menu_button.custom_minimum_size = Vector2(0, 44)
+	menu_button.pressed.connect(_return_to_menu)
+	layout.add_child(menu_button)
+
 	var quit_button := Button.new()
 	quit_button.text = "QUIT GAME"
 	quit_button.custom_minimum_size = Vector2(0, 44)
@@ -189,3 +195,10 @@ func _restart_game() -> void:
 func _quit_game() -> void:
 	get_tree().paused = false
 	get_tree().quit()
+
+
+func _return_to_menu() -> void:
+	is_paused = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
