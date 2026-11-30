@@ -8,6 +8,7 @@ func save_player(player: Node3D) -> bool:
 		"mode": selected_mode,
 		"position": [player.global_position.x, player.global_position.y, player.global_position.z],
 		"health": player.get("current_health"),
+		"stamina": player.get("stamina"),
 		"hunger": player.get("hunger"),
 		"thirst": player.get("thirst"),
 		"inventory": player.get("inventory")
