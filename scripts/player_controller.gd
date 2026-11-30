@@ -5,6 +5,7 @@ signal stats_changed
 signal inventory_changed
 signal message_changed(text: String)
 signal inventory_toggle_requested
+signal survivor_died
 
 @export var walk_speed := 5.2
 @export var sprint_speed := 7.6
@@ -118,6 +119,7 @@ func _physics_process(delta: float) -> void:
 			if current_health <= 0:
 				is_dead = true
 				show_message("You are exhausted. Return to the menu and begin again.")
+				survivor_died.emit()
 		stats_changed.emit()
 
 func _update_animation(delta: float, moving: bool) -> void:
