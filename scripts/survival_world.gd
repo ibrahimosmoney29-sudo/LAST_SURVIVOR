@@ -49,8 +49,8 @@ func _process(delta: float) -> void:
 	world_elapsed_seconds += delta
 	world_clock = fmod(world_clock + (delta * 24.0 / DAY_LENGTH_SECONDS), 24.0)
 	var daylight := clampf(sin((world_clock - 6.0) / 12.0 * PI), 0.0, 1.0)
-	var weather_light := [1.0, 0.68, 0.48][weather_state]
-	var weather_ambient := [1.0, 0.72, 0.58][weather_state]
+	var weather_light: float = [1.0, 0.68, 0.48][weather_state]
+	var weather_ambient: float = [1.0, 0.72, 0.58][weather_state]
 	if is_instance_valid(sun):
 		sun.rotation_degrees.x = world_clock / 24.0 * 360.0 - 90.0
 		sun.light_energy = (0.12 + daylight * 1.05) * weather_light
@@ -480,7 +480,7 @@ func _build_hud() -> void:
 	_apply_weather()
 	var heading := Label.new()
 	heading.position = Vector2(32,24)
-	heading.text = "LAST_SURVIVOR  /  "+("WILDERNESS" if GameSession.selected_mode=="WILDERNESS" else "AFTER THE FALL")
+	heading.text = "AFTERLAND  /  "+("WILDERNESS" if GameSession.selected_mode=="WILDERNESS" else "AFTER THE FALL")
 	heading.add_theme_font_size_override("font_size",16)
 	panel.add_child(heading)
 	stats_label = Label.new()
