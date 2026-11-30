@@ -131,7 +131,7 @@ func _try_fire() -> void:
 	if not hit.is_empty():
 		var target: Object = hit.get("collider")
 		if target != null and target.has_method("take_hit"):
-			target.take_hit()
+			target.call("take_hit")
 
 
 func _start_reload() -> void:
