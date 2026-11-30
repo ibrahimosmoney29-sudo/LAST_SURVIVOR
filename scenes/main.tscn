@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_target"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="3_main"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -20,7 +22,18 @@ size = Vector3(200, 1, 200)
 albedo_color = Color(0.20, 0.31, 0.19, 1)
 roughness = 1.0
 
+[sub_resource type="BoxShape3D" id="BoxShape_cover"]
+size = Vector3(3.2, 2.0, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(3.2, 2.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="Material_cover"]
+albedo_color = Color(0.24, 0.27, 0.25, 1)
+roughness = 0.92
+
 [node name="LAST_SURVIVOR_TestMap" type="Node3D"]
+script = ExtResource("3_main")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_world")
@@ -40,14 +53,38 @@ shape = SubResource("BoxShape_ground")
 mesh = SubResource("BoxMesh_ground")
 surface_material_override/0 = SubResource("Material_ground")
 
+[node name="Cover_A" type="StaticBody3D" parent="."]
+position = Vector3(-4.5, 1.0, -8.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cover_A"]
+shape = SubResource("BoxShape_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cover_A"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = SubResource("Material_cover")
+
+[node name="Cover_B" type="StaticBody3D" parent="."]
+position = Vector3(4.5, 1.0, -13.0)
+rotation_degrees = Vector3(0, 24, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cover_B"]
+shape = SubResource("BoxShape_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cover_B"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = SubResource("Material_cover")
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0.05, 0)
 
 [node name="TargetDummy_A" parent="." instance=ExtResource("2_target")]
-position = Vector3(0, 1.0, -12)
+position = Vector3(0, 0, -12)
 
 [node name="TargetDummy_B" parent="." instance=ExtResource("2_target")]
-position = Vector3(5, 1.0, -18)
+position = Vector3(8, 0, -20)
 
 [node name="TargetDummy_C" parent="." instance=ExtResource("2_target")]
-position = Vector3(-6, 1.0, -22)
+position = Vector3(-8, 0, -23)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
