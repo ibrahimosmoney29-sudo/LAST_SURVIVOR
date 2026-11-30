@@ -9,6 +9,7 @@ var pickup_label: Label
 var is_reloading: bool = false
 var pickup_message_timer: Timer
 var pause_overlay: Control
+var minimap: MiniMapDisplay
 var is_paused: bool = false
 
 
@@ -33,6 +34,11 @@ func _ready() -> void:
 	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(560, 28))
 	pickup_label = _make_label("", 16, Control.PRESET_TOP_WIDE, Vector2(0, 64), Vector2(320, 28))
 	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	minimap = MiniMapDisplay.new()
+	minimap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	minimap.position = Vector2(-164, 20)
+	minimap.size = Vector2(140, 140)
+	add_child(minimap)
 	pickup_message_timer = Timer.new()
 	pickup_message_timer.one_shot = true
 	pickup_message_timer.wait_time = 2.2
@@ -63,7 +69,9 @@ func update_health(current: int, maximum: int) -> void:
 		health_label.text = "HEALTH  %03d / %03d" % [current, maximum]
 
 
-func update_match(seconds_left: float, zone_radius: float, outside_zone: bool) -> void:
+func update_match(seconds_left: float, zone_radius: float, outside_zone: bool, player_position: Vector3) -> void:
+	if minimap:
+		minimap.set_map_state(player_position, zone_radius)
 	if match_label:
 		var total_seconds := maxi(0, int(ceil(seconds_left)))
 		var minutes := int(total_seconds / 60)
