@@ -97,7 +97,7 @@ func _create_settings_panel() -> void:
 	fps_option.add_item("90 FPS", 90)
 	fps_option.add_item("120 FPS", 120)
 	var selected_fps_index := 0
-	for item_index in range(fps_option.item_count):
+	for item_index in range(fps_option.get_item_count()):
 		if fps_option.get_item_id(item_index) == GameSettings.max_fps:
 			selected_fps_index = item_index
 	fps_option.select(selected_fps_index)
