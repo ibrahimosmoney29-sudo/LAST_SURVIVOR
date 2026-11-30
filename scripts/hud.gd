@@ -96,7 +96,7 @@ func update_match(seconds_left: float, zone_radius: float, outside_zone: bool, p
 		if outside_zone:
 			status_label.text = "WARNING: RETURN TO THE SAFE AREA"
 		else:
-			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   Q MEDKIT   ESC PAUSE"
+			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   1/2 WEAPON   Q MEDKIT   ESC PAUSE"
 
 
 func set_reloading(active: bool) -> void:
