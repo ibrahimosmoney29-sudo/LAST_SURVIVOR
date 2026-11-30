@@ -16,6 +16,15 @@ func _ready() -> void:
 	target = get_node_or_null("../Player") as SurvivorController
 
 
+func _has_line_of_sight() -> bool:
+	var ray_start := global_position + Vector3.UP * 1.0
+	var ray_end := target.global_position + Vector3.UP * 1.0
+	var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+	query.exclude = [get_rid()]
+	var result := get_world_3d().direct_space_state.intersect_ray(query)
+	return not result.is_empty() and result.get("collider") == target
+
+
 func _physics_process(delta: float) -> void:
 	if target == null or target.is_eliminated:
 		velocity.x = move_toward(velocity.x, 0.0, movement_speed * delta)
@@ -39,8 +48,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0.0, movement_speed * 4.0 * delta)
 			velocity.z = move_toward(velocity.z, 0.0, movement_speed * 4.0 * delta)
-			look_at(target.global_position, Vector3.UP)
-			if attack_timer <= 0.0:
+			if distance > 0.1:
+				look_at(target.global_position, Vector3.UP)
+			if attack_timer <= 0.0 and _has_line_of_sight():
 				target.take_damage(attack_damage)
 				attack_timer = attack_interval
 	else:
