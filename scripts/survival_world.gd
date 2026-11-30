@@ -8,6 +8,7 @@ var message_label: Label
 var stats_label: Label
 var inventory_label: Label
 var clock_label: Label
+var inventory_panel: PanelContainer
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var world_clock := 7.0
@@ -24,6 +25,7 @@ func _ready() -> void:
 	player.stats_changed.connect(_update_stats)
 	player.inventory_changed.connect(_update_inventory)
 	player.message_changed.connect(_show_message)
+	player.inventory_toggle_requested.connect(_toggle_inventory)
 	_build_hud()
 	_update_stats()
 	_update_inventory()
@@ -247,11 +249,12 @@ func _build_hud() -> void:
 	inventory_label.size = Vector2(370,48)
 	inventory_label.add_theme_font_size_override("font_size",13)
 	panel.add_child(inventory_label)
+	_build_inventory_panel()
 	var controls := Label.new()
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.position = Vector2(20,-42)
 	controls.size = Vector2(1000,30)
-	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   C craft bandage   3 heal   B build shelter   F5 save"
+	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   C craft bandage   3 heal   B build shelter   I inventory   F5 save"
 	controls.add_theme_color_override("font_color",Color(0.95,0.95,0.88))
 	hud.add_child(controls)
 	message_label = Label.new()
@@ -261,6 +264,42 @@ func _build_hud() -> void:
 	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message_label.add_theme_font_size_override("font_size",18)
 	hud.add_child(message_label)
+
+
+func _build_inventory_panel() -> void:
+	inventory_panel = PanelContainer.new()
+	inventory_panel.position = Vector2(430, 150)
+	inventory_panel.size = Vector2(420, 390)
+	inventory_panel.custom_minimum_size = Vector2(420, 390)
+	inventory_panel.visible = false
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 12)
+	inventory_panel.add_child(column)
+	var title := Label.new()
+	title.text = "SURVIVOR INVENTORY"
+	title.add_theme_font_size_override("font_size", 22)
+	column.add_child(title)
+	var contents := Label.new()
+	contents.name = "InventoryContents"
+	contents.text = "Your collected supplies will appear here."
+	contents.add_theme_font_size_override("font_size", 16)
+	column.add_child(contents)
+	var divider := HSeparator.new()
+	column.add_child(divider)
+	var recipes := Label.new()
+	recipes.text = "CRAFTING\nBandage: C\nWilderness: 2 berries + 1 wood\nApocalypse: 2 cloth + 1 berry\n\nBUILDING\nShelter: B\nWilderness: 6 wood\nApocalypse: 6 scrap + 3 cloth\n\nPress I to close this panel."
+	recipes.add_theme_font_size_override("font_size", 15)
+	column.add_child(recipes)
+	hud.add_child(inventory_panel)
+
+func _toggle_inventory() -> void:
+	if not is_instance_valid(inventory_panel):
+		return
+	inventory_panel.visible = not inventory_panel.visible
+	if inventory_panel.visible:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _update_stats() -> void:
 	if is_instance_valid(stats_label):
