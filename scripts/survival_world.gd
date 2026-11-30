@@ -79,22 +79,61 @@ func _process(delta: float) -> void:
 
 func _build_environment() -> void:
 	world_environment = WorldEnvironment.new()
-	var world_env := world_environment
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.43,0.59,0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36,0.40,0.41)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.68, 0.73, 0.68)
-	env.ambient_light_energy = 0.75
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	if GameSession.selected_mode == "WILDERNESS":
+		sky_material.sky_top_color = Color(0.12, 0.25, 0.42)
+		sky_material.sky_horizon_color = Color(0.62, 0.72, 0.78)
+		sky_material.ground_bottom_color = Color(0.12, 0.16, 0.12)
+		sky_material.ground_horizon_color = Color(0.38, 0.43, 0.35)
+	else:
+		sky_material.sky_top_color = Color(0.12, 0.15, 0.18)
+		sky_material.sky_horizon_color = Color(0.48, 0.47, 0.43)
+		sky_material.ground_bottom_color = Color(0.10, 0.11, 0.11)
+		sky_material.ground_horizon_color = Color(0.31, 0.31, 0.29)
+	sky_material.sun_angle_max = 18.0
+	sky_material.sun_curve = 0.18
+	sky.sky_material = sky_material
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.72
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.0
+	env.tonemap_white = 6.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.55, 0.62, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.48, 0.52, 0.53)
-	env.fog_density = 0.0015
-	world_env.environment = env
-	add_child(world_env)
+	env.fog_light_color = Color(0.58, 0.66, 0.61) if GameSession.selected_mode == "WILDERNESS" else Color(0.52, 0.53, 0.52)
+	env.fog_density = 0.0018
+	env.fog_sky_affect = 0.35
+	env.ssao_enabled = true
+	env.ssao_radius = 2.0
+	env.ssao_intensity = 1.4
+	env.ssao_power = 1.35
+	env.ssil_enabled = true
+	env.ssil_radius = 5.0
+	env.ssil_intensity = 0.65
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
+	env.glow_strength = 0.65
+	env.glow_bloom = 0.08
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.012
+	env.volumetric_fog_albedo = Color(0.68, 0.72, 0.68) if GameSession.selected_mode == "WILDERNESS" else Color(0.58, 0.59, 0.58)
+	world_environment.environment = env
+	add_child(world_environment)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -28, 0)
 	sun.light_energy = 1.15
 	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 180.0
+	sun.directional_shadow_blend_splits = true
+	sun.shadow_bias = 0.035
+	sun.shadow_normal_bias = 1.2
+	sun.light_angular_distance = 0.7
+	sun.light_color = Color(1.0, 0.91, 0.78)
 	add_child(sun)
 	_build_weather_effects()
 
