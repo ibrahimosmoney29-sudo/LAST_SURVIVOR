@@ -6,6 +6,9 @@ config_version=5
 config/name="LAST_SURVIVOR"
 run/main_scene="res://scenes/menu.tscn"
 
+[autoload]
+GameSettings="*res://scripts/game_settings.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
