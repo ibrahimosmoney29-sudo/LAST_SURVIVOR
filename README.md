@@ -11,12 +11,13 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - WASD movement, Shift sprinting, and Space jumping
 - Camera-relative movement and character facing
 - Hitscan practice firing with center-screen reticle
+- Right-mouse over-shoulder aiming with a closer camera field of view
 - Magazine and reserve ammunition, plus timed reload using R
 - Three practice targets with hit feedback
 - Training ground with solid cover obstacles and a walk-in building
 - HUD with health, ammunition, match clock, and safe-zone readout
 - Player health and elimination state
-- Collectible health and ammunition supplies
+- Collectible health and ammunition supplies with automatic respawning loot locations
 - A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
 - Escape releases the mouse; left-click recaptures it
 
@@ -40,6 +41,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 | Sprint | Shift |
 | Jump | Space |
 | Look | Mouse |
+| Aim | Hold right mouse button |
 | Fire | Left mouse button |
 | Reload | R |
 | Release mouse | Escape |
