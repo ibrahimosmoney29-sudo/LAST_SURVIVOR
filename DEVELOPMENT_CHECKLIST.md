@@ -26,7 +26,8 @@ Status key:
 - [x] Basic low-poly survivor assembled from meshes
 - [x] Third-person-visible weapon placeholder
 - [ ] Professional original character model and rig
-- [ ] Walk, run, jump, land, and idle animations
+- [x] Basic procedural limb movement for walking and sprinting
+- [ ] Professional walk, run, jump, land, and idle animations
 - [ ] Crouch and movement transitions
 - [ ] Camera smoothing, collision, and shoulder positioning
 - [ ] Character customization
