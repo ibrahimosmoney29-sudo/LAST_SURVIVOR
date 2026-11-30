@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_target"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://scenes/shipping_container.tscn" id="9_container"]
 [ext_resource type="PackedScene" path="res://scenes/road_segment.tscn" id="10_road"]
 [ext_resource type="PackedScene" path="res://scenes/opponent_bot.tscn" id="11_bot"]
+[ext_resource type="PackedScene" path="res://scenes/field_house.tscn" id="12_house"]
+[ext_resource type="PackedScene" path="res://scenes/lookout_tower.tscn" id="13_tower"]
+[ext_resource type="PackedScene" path="res://scenes/rock_cluster.tscn" id="14_rocks"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -170,3 +173,45 @@ rotation_degrees = Vector3(0, 12, 0)
 
 [node name="RoadSegment_A" parent="." instance=ExtResource("10_road")]
 position = Vector3(0, 0, 35)
+
+[node name="RoadSegment_B" parent="." instance=ExtResource("10_road")]
+position = Vector3(-42, 0, -8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="FieldHouse_West" parent="." instance=ExtResource("12_house")]
+position = Vector3(-48, 0, -34)
+rotation_degrees = Vector3(0, 28, 0)
+
+[node name="FieldHouse_East" parent="." instance=ExtResource("12_house")]
+position = Vector3(48, 0, 30)
+rotation_degrees = Vector3(0, -18, 0)
+
+[node name="LookoutTower_North" parent="." instance=ExtResource("13_tower")]
+position = Vector3(0, 0, -58)
+
+[node name="RockCluster_West" parent="." instance=ExtResource("14_rocks")]
+position = Vector3(-38, 0, 10)
+
+[node name="RockCluster_East" parent="." instance=ExtResource("14_rocks")]
+position = Vector3(38, 0, -8)
+
+[node name="RockCluster_South" parent="." instance=ExtResource("14_rocks")]
+position = Vector3(4, 0, 58)
+
+[node name="PineTree_13" parent="." instance=ExtResource("8_tree")]
+position = Vector3(-55, 0, -52)
+
+[node name="PineTree_14" parent="." instance=ExtResource("8_tree")]
+position = Vector3(-62, 0, -34)
+
+[node name="PineTree_15" parent="." instance=ExtResource("8_tree")]
+position = Vector3(58, 0, -48)
+
+[node name="PineTree_16" parent="." instance=ExtResource("8_tree")]
+position = Vector3(62, 0, -26)
+
+[node name="PineTree_17" parent="." instance=ExtResource("8_tree")]
+position = Vector3(55, 0, 52)
+
+[node name="PineTree_18" parent="." instance=ExtResource("8_tree")]
+position = Vector3(-55, 0, 48)
