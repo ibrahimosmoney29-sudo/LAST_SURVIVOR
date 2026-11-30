@@ -1,108 +1,154 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+[sub_resource type="CapsuleShape3D" id="PlayerCollision"]
 radius = 0.42
 height = 1.8
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
-radius = 0.42
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="Material_player"]
-albedo_color = Color(0.12, 0.16, 0.22, 1)
-metallic = 0.25
-roughness = 0.72
-
-[sub_resource type="BoxMesh" id="Blaster_body"]
-size = Vector3(0.16, 0.16, 0.62)
-
-[sub_resource type="BoxMesh" id="Blaster_grip"]
-size = Vector3(0.11, 0.24, 0.14)
-
-[sub_resource type="StandardMaterial3D" id="Blaster_material"]
-albedo_color = Color(0.12, 0.18, 0.22, 1)
-metallic = 0.55
-roughness = 0.42
-
-[sub_resource type="CapsuleMesh" id="Torso_mesh"]
+[sub_resource type="CapsuleMesh" id="TorsoMesh"]
 radius = 0.34
 height = 0.95
-
-[sub_resource type="SphereMesh" id="Head_mesh"]
+[sub_resource type="SphereMesh" id="HeadMesh"]
 radius = 0.22
 height = 0.44
-
-[sub_resource type="CapsuleMesh" id="Limb_mesh"]
+[sub_resource type="SphereMesh" id="HelmetMesh"]
+radius = 0.255
+height = 0.30
+[sub_resource type="BoxMesh" id="VestMesh"]
+size = Vector3(0.78, 0.72, 0.34)
+[sub_resource type="BoxMesh" id="BackpackMesh"]
+size = Vector3(0.48, 0.62, 0.28)
+[sub_resource type="CapsuleMesh" id="LimbMesh"]
 radius = 0.13
 height = 0.82
-
-[sub_resource type="StandardMaterial3D" id="Head_material"]
-albedo_color = Color(0.19, 0.22, 0.24, 1)
-roughness = 0.82
+[sub_resource type="BoxMesh" id="ShoulderMesh"]
+size = Vector3(0.30, 0.22, 0.34)
+[sub_resource type="BoxMesh" id="KneeMesh"]
+size = Vector3(0.30, 0.18, 0.22)
+[sub_resource type="BoxMesh" id="BootMesh"]
+size = Vector3(0.32, 0.20, 0.48)
+[sub_resource type="BoxMesh" id="WeaponBodyMesh"]
+size = Vector3(0.16, 0.16, 0.62)
+[sub_resource type="BoxMesh" id="WeaponGripMesh"]
+size = Vector3(0.11, 0.24, 0.14)
+[sub_resource type="StandardMaterial3D" id="UniformMaterial"]
+albedo_color = Color(0.16, 0.20, 0.18, 1)
+roughness = 0.92
+[sub_resource type="StandardMaterial3D" id="ArmorMaterial"]
+albedo_color = Color(0.075, 0.095, 0.09, 1)
+metallic = 0.18
+roughness = 0.78
+[sub_resource type="StandardMaterial3D" id="HelmetMaterial"]
+albedo_color = Color(0.20, 0.24, 0.22, 1)
+metallic = 0.12
+roughness = 0.68
+[sub_resource type="StandardMaterial3D" id="GearMaterial"]
+albedo_color = Color(0.10, 0.13, 0.12, 1)
+roughness = 0.96
+[sub_resource type="StandardMaterial3D" id="WeaponMaterial"]
+albedo_color = Color(0.09, 0.15, 0.16, 1)
+metallic = 0.48
+roughness = 0.44
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_controller")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)
-shape = SubResource("CapsuleShape_player")
-
+shape = SubResource("PlayerCollision")
 [node name="BodyVisual" type="Node3D" parent="."]
-
 [node name="Torso" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(0, 1.02, 0)
-mesh = SubResource("Torso_mesh")
-surface_material_override/0 = SubResource("Material_player")
-
+mesh = SubResource("TorsoMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
+[node name="TacticalVest" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0, 1.02, -0.025)
+mesh = SubResource("VestMesh")
+surface_material_override/0 = SubResource("ArmorMaterial")
+[node name="VestPouch_L" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(-0.22, 0.98, -0.205)
+scale = Vector3(0.72, 0.70, 0.50)
+mesh = SubResource("ShoulderMesh")
+surface_material_override/0 = SubResource("GearMaterial")
+[node name="VestPouch_R" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0.22, 0.98, -0.205)
+scale = Vector3(0.72, 0.70, 0.50)
+mesh = SubResource("ShoulderMesh")
+surface_material_override/0 = SubResource("GearMaterial")
+[node name="Backpack" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0, 1.12, 0.23)
+mesh = SubResource("BackpackMesh")
+surface_material_override/0 = SubResource("GearMaterial")
 [node name="Head" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(0, 1.66, 0)
-mesh = SubResource("Head_mesh")
-surface_material_override/0 = SubResource("Head_material")
-
+mesh = SubResource("HeadMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
+[node name="Helmet" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0, 1.82, 0.015)
+scale = Vector3(1.0, 0.82, 1.0)
+mesh = SubResource("HelmetMesh")
+surface_material_override/0 = SubResource("HelmetMaterial")
+[node name="HelmetVisor" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0, 1.72, -0.185)
+scale = Vector3(0.82, 0.30, 0.16)
+mesh = SubResource("ShoulderMesh")
+surface_material_override/0 = SubResource("WeaponMaterial")
 [node name="LeftLeg" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(-0.18, 0.43, 0)
-mesh = SubResource("Limb_mesh")
-surface_material_override/0 = SubResource("Head_material")
-
+mesh = SubResource("LimbMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
 [node name="RightLeg" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(0.18, 0.43, 0)
-mesh = SubResource("Limb_mesh")
-surface_material_override/0 = SubResource("Head_material")
-
+mesh = SubResource("LimbMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
+[node name="LeftKneePad" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(-0.18, 0.34, -0.13)
+mesh = SubResource("KneeMesh")
+surface_material_override/0 = SubResource("GearMaterial")
+[node name="RightKneePad" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0.18, 0.34, -0.13)
+mesh = SubResource("KneeMesh")
+surface_material_override/0 = SubResource("GearMaterial")
+[node name="LeftBoot" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(-0.18, 0.12, -0.08)
+mesh = SubResource("BootMesh")
+surface_material_override/0 = SubResource("GearMaterial")
+[node name="RightBoot" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0.18, 0.12, -0.08)
+mesh = SubResource("BootMesh")
+surface_material_override/0 = SubResource("GearMaterial")
 [node name="LeftArm" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(-0.43, 1.02, 0)
 rotation_degrees = Vector3(0, 0, -12)
-mesh = SubResource("Limb_mesh")
-surface_material_override/0 = SubResource("Material_player")
-
+mesh = SubResource("LimbMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
 [node name="RightArm" type="MeshInstance3D" parent="BodyVisual"]
 position = Vector3(0.43, 1.02, 0)
 rotation_degrees = Vector3(0, 0, 12)
-mesh = SubResource("Limb_mesh")
-surface_material_override/0 = SubResource("Material_player")
-
+mesh = SubResource("LimbMesh")
+surface_material_override/0 = SubResource("UniformMaterial")
+[node name="LeftShoulder" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(-0.43, 1.26, 0)
+mesh = SubResource("ShoulderMesh")
+surface_material_override/0 = SubResource("ArmorMaterial")
+[node name="RightShoulder" type="MeshInstance3D" parent="BodyVisual"]
+position = Vector3(0.43, 1.26, 0)
+mesh = SubResource("ShoulderMesh")
+surface_material_override/0 = SubResource("ArmorMaterial")
 [node name="BlasterVisual" type="Node3D" parent="BodyVisual"]
 position = Vector3(0.42, 1.08, -0.34)
-
 [node name="Body" type="MeshInstance3D" parent="BodyVisual/BlasterVisual"]
-mesh = SubResource("Blaster_body")
-surface_material_override/0 = SubResource("Blaster_material")
-
+mesh = SubResource("WeaponBodyMesh")
+surface_material_override/0 = SubResource("WeaponMaterial")
 [node name="Grip" type="MeshInstance3D" parent="BodyVisual/BlasterVisual"]
 position = Vector3(0, -0.16, 0.12)
 rotation_degrees = Vector3(-12, 0, 0)
-mesh = SubResource("Blaster_grip")
-surface_material_override/0 = SubResource("Blaster_material")
-
+mesh = SubResource("WeaponGripMesh")
+surface_material_override/0 = SubResource("WeaponMaterial")
 [node name="CameraPivot" type="Node3D" parent="."]
 position = Vector3(0, 1.45, 0)
-
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
 spring_length = 5.0
 margin = 0.2
-
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 current = true
 fov = 75.0
