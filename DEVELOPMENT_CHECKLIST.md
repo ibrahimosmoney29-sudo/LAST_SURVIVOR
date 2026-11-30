@@ -31,6 +31,7 @@
 - [ ] Replace placeholder geometry with original high-quality art and animations
 - [ ] Add proper terrain, paths, rivers, hills, interiors, and more distinct areas
 - [ ] Expand crafting into a recipe/inventory interface
+- [x] Add a buildable campfire with nearby stamina recovery bonus
 - [ ] Add modular building pieces, doors, storage, and shelter upgrades
 - [x] Add cycling clear, fog, and rain weather states with lightweight rain particles
 - [ ] Add wildlife and non-violent environmental challenges
