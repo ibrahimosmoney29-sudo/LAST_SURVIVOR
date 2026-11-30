@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	hud_accumulator += delta
 	if hud_accumulator >= 0.2:
 		hud_accumulator = 0.0
-		hud.update_match(match_duration - elapsed_time, current_zone_radius, outside_zone)
+		hud.update_match(match_duration - elapsed_time, current_zone_radius, outside_zone, player.global_position)
 
 	if elapsed_time >= match_duration:
 		match_ended = true
