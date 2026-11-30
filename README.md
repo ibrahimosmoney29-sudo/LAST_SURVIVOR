@@ -5,7 +5,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 ## Current project systems
 
 - Tactical main menu with Play Training, Settings, and Quit
-- Basic settings for frame-rate cap and fullscreen mode
+- Persistent settings for frame-rate cap, fullscreen mode, and mouse sensitivity
 
 - Godot 4 project using the Compatibility renderer
 - Third-person camera with mouse look and adjustable pitch
