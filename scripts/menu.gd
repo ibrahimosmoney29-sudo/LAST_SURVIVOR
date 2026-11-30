@@ -72,8 +72,8 @@ func _create_settings_panel() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "SettingsPanel"
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-190, -145)
-	panel.size = Vector2(380, 290)
+	panel.position = Vector2(-190, -195)
+	panel.size = Vector2(380, 390)
 	panel.visible = false
 	add_child(panel)
 
@@ -96,13 +96,29 @@ func _create_settings_panel() -> void:
 	fps_option.add_item("60 FPS", 60)
 	fps_option.add_item("90 FPS", 90)
 	fps_option.add_item("120 FPS", 120)
-	fps_option.select(0)
+	var selected_fps_index := 0
+	for item_index in range(fps_option.item_count):
+		if fps_option.get_item_id(item_index) == GameSettings.max_fps:
+			selected_fps_index = item_index
+	fps_option.select(selected_fps_index)
 	fps_option.item_selected.connect(_on_fps_selected.bind(fps_option))
 	layout.add_child(fps_option)
-	Engine.max_fps = 30
+
+	var sensitivity_label := Label.new()
+	sensitivity_label.text = "Mouse sensitivity: %.4f" % GameSettings.mouse_sensitivity
+	layout.add_child(sensitivity_label)
+
+	var sensitivity_slider := HSlider.new()
+	sensitivity_slider.min_value = 0.001
+	sensitivity_slider.max_value = 0.006
+	sensitivity_slider.step = 0.0005
+	sensitivity_slider.value = GameSettings.mouse_sensitivity
+	sensitivity_slider.value_changed.connect(_on_mouse_sensitivity_changed.bind(sensitivity_label))
+	layout.add_child(sensitivity_slider)
 
 	var fullscreen_toggle := CheckButton.new()
 	fullscreen_toggle.text = "Fullscreen"
+	fullscreen_toggle.button_pressed = GameSettings.fullscreen
 	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
 	layout.add_child(fullscreen_toggle)
 
@@ -114,12 +130,16 @@ func _create_settings_panel() -> void:
 
 
 func _on_fps_selected(index: int, option: OptionButton) -> void:
-	Engine.max_fps = int(option.get_item_id(index))
+	GameSettings.set_max_fps(int(option.get_item_id(index)))
+
+
+func _on_mouse_sensitivity_changed(value: float, label: Label) -> void:
+	GameSettings.set_mouse_sensitivity(value)
+	label.text = "Mouse sensitivity: %.4f" % value
 
 
 func _on_fullscreen_toggled(enabled: bool) -> void:
-	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED
-	DisplayServer.window_set_mode(mode)
+	GameSettings.set_fullscreen(enabled)
 
 
 func _start_training() -> void:
