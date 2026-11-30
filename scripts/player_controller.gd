@@ -36,6 +36,7 @@ var is_aiming: bool = false
 
 
 func _ready() -> void:
+	mouse_sensitivity = GameSettings.mouse_sensitivity
 	_configure_input_actions()
 	ammo_in_magazine = magazine_size
 	current_health = maximum_health
