@@ -9,6 +9,8 @@ var stats_label: Label
 var inventory_label: Label
 var clock_label: Label
 var inventory_panel: PanelContainer
+var objective_label: Label
+var shelter_built := false
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var weather_label: Label
@@ -298,6 +300,8 @@ func build_shelter(builder: SurvivorController) -> void:
 	back_wall.name = "ShelterBackWall"
 	var roof_piece := _make_box_prop(Vector3(5.5, 0.22, 5.5), base + Vector3(0.0, 2.81, 0.0), shelter_color.darkened(0.12))
 	roof_piece.name = "ShelterRoof"
+	shelter_built = true
+	_update_objective()
 	builder.show_message("Shelter built with an open entrance. Your safe place is ready.")
 
 func _build_hud() -> void:
@@ -337,6 +341,13 @@ func _build_hud() -> void:
 	inventory_label.add_theme_font_size_override("font_size",13)
 	panel.add_child(inventory_label)
 	_build_inventory_panel()
+	objective_label = Label.new()
+	objective_label.position = Vector2(20, 205)
+	objective_label.size = Vector2(520, 54)
+	objective_label.add_theme_font_size_override("font_size", 16)
+	objective_label.add_theme_color_override("font_color", Color(0.96, 0.91, 0.72))
+	hud.add_child(objective_label)
+	_update_objective()
 	var controls := Label.new()
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.position = Vector2(20,-42)
@@ -399,6 +410,20 @@ func _update_inventory() -> void:
 		var contents := inventory_panel.get_node_or_null("VBoxContainer/InventoryContents") if is_instance_valid(inventory_panel) else null
 		if contents is Label:
 			contents.text = "Wood: %d\nStone: %d\nBerries: %d\nWater: %d\nScrap: %d\nCloth: %d\nBandages: %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0),inv.get("bandages",0)]
+	_update_objective()
+
+func _update_objective() -> void:
+	if not is_instance_valid(objective_label) or not is_instance_valid(player):
+		return
+	if shelter_built:
+		objective_label.text = "OBJECTIVE COMPLETE  /  Shelter established. Keep your needs supplied."
+		return
+	var inv := player.inventory
+	var gathered := int(inv.get("wood", 0)) + int(inv.get("stone", 0)) + int(inv.get("berries", 0)) + int(inv.get("water", 0)) + int(inv.get("scrap", 0)) + int(inv.get("cloth", 0))
+	var required := 6
+	var progress := mini(gathered, required)
+	var shelter_cost := "6 wood" if GameSession.selected_mode == "WILDERNESS" else "6 scrap + 3 cloth"
+	objective_label.text = "FIRST OBJECTIVE  /  Gather supplies (%d/%d), then build a shelter (%s)." % [progress, required, shelter_cost]
 
 func _show_message(value: String) -> void:
 	if is_instance_valid(message_label):
