@@ -76,8 +76,9 @@ Status key:
 
 ## Phase 6 — Opponents and match flow
 - [x] Simple moving patrol target for aim-tracking practice
-- [ ] Full non-player opponent behavior for game testing
-- [ ] Opponent navigation and basic decision logic
+- [x] First reusable training opponent with detection, approach, and timed game-damage behavior
+- [x] Basic opponent decision loop (approach, hold range, disengage)
+- [ ] Navigation around complex obstacles and cover
 - [ ] Match preparation and start sequence
 - [ ] Aircraft/parachute entry sequence
 - [ ] Solo match rules
@@ -129,4 +130,4 @@ Status key:
 
 ## Current milestone note
 
-The repository contains a coded prototype for movement, camera, firing, two-slot weapon switching, targets, separate weapon ammunition, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
+The repository contains a coded prototype for movement, camera, firing, two-slot weapon switching, separate weapon ammunition, a first basic training opponent, targets, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
