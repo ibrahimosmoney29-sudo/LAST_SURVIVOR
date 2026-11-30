@@ -1,20 +1,23 @@
 # LAST_SURVIVOR
 
-An original third-person survival-shooter prototype built with Godot 4 and GDScript. The visual direction is grounded and tactical, with original project assets and code. This is an in-progress prototype, not a finished battle-royale game.
+An original third-person survival-shooter prototype built with Godot 4 and GDScript. The selected direction is third-person-only camera gameplay, realistic tactical presentation, and eventual solo and squad modes. This remains an in-progress prototype, not a finished battle-royale game.
 
-## Current playable prototype
+## Current project systems
 
-- Godot 4 project scaffold using the Compatibility renderer
+- Godot 4 project using the Compatibility renderer
 - Third-person camera with mouse look and adjustable pitch
-- Low-poly survivor character assembled from 3D meshes
+- Low-poly survivor placeholder built from 3D meshes
+- Third-person-visible placeholder blaster
 - WASD movement, Shift sprinting, and Space jumping
-- Camera-relative movement with independent character facing
-- Original, simple sci-fi blaster placeholder visible in the camera view
-- Hitscan practice firing with a center-screen reticle
+- Camera-relative movement and character facing
+- Hitscan practice firing with center-screen reticle
 - Magazine and reserve ammunition, plus timed reload using R
 - Three practice targets with hit feedback
-- Basic training ground with solid cover obstacles
-- On-screen ammunition and control HUD
+- Training ground with solid cover obstacles
+- HUD with health, ammunition, match clock, and safe-zone readout
+- Player health and elimination state
+- Collectible health and ammunition supplies
+- A shrinking safe-zone training mechanic that damages the player outside the safe area
 - Escape releases the mouse; left-click recaptures it
 
 ## Requirements
@@ -42,20 +45,24 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 | Release mouse | Escape |
 | Recapture mouse | Left-click |
 
+## Current testing status
+
+The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available to launch the project. Scene parsing, gameplay behavior, and performance therefore still require a test on the target PC. Report any errors from Godot's Output panel so they can be fixed.
+
 ## Development roadmap
 
-1. Core third-person movement and training range
-2. Target practice, ammunition, reload, and HUD
-3. Improved character model, animation, and camera polish
-4. Original weapon models, sound, and feedback
-5. Loot, inventory, and equipment
-6. Original island environment, terrain, and buildings
-7. Match flow, safe zone, and computer-controlled opponents
-8. Lobby, menus, audio, and optimization
-9. Multiplayer architecture and implementation
+1. Stabilize and test the player controller, camera, and training range
+2. Improve character model, rig, animations, and weapon presentation
+3. Add weapon variety, aiming, sound, and feedback
+4. Build an original island environment with buildings and interiors
+5. Add loot, inventory, and equipment
+6. Expand match flow, safe-zone behavior, and AI opponents
+7. Build lobby, menus, settings, and audio
+8. Research and implement solo/squad multiplayer architecture
+9. Optimize, test, and prepare a Windows release
 
 ## Performance direction
 
-The project uses Godot's Compatibility renderer as a starting point for modest PCs. Visual quality and frame rate must be tested on the target computer before increasing asset complexity. The current character and weapon are simple placeholders; they are not final production assets.
+The project uses Godot's Compatibility renderer as a starting point for modest PCs. Visual quality and frame rate must be profiled on the target computer before increasing asset complexity. The current character and weapon are simple placeholders, not final production assets.
 
 All game code and art should be original or properly licensed. LAST_SURVIVOR is not affiliated with Garena or Free Fire.
