@@ -22,7 +22,8 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Hunger, thirst, and health
 - Eating berries (1) and drinking water (2)
 - Crafting bandages (C), then using them to restore health (3)
-- Building a basic shelter (B)
+- Building a basic shelter from separate floor, wall, and roof pieces (B)
+- A guided first objective that tracks supplies gathered and shelter completion
 - Save player position, needs, health, stamina, and inventory (F5)
 - Toggle a detailed inventory and crafting reference panel (I)
 - Mode-specific resource types, scattered pickups, and environment dressing
