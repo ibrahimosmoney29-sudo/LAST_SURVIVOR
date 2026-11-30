@@ -66,6 +66,7 @@ Status key:
 - [x] Reusable shipping-container cover asset and map placement
 - [ ] Original island terrain and landscape
 - [x] First reusable pine tree asset and perimeter tree placement
+- [x] First marked asphalt road segment
 - [ ] Expand forests, vegetation, roads, and bridges
 - [ ] Buildings, interiors, and landmarks
 - [ ] Environment props and lighting polish
