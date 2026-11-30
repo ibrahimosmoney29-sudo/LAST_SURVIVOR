@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name SurvivorController
 
 signal ammo_changed(current: int, reserve: int)
 signal reload_state_changed(is_reloading: bool)
