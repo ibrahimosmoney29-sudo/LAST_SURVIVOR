@@ -1,10 +1,11 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_target"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="3_main"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="5_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/training_building.tscn" id="6_building"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -99,3 +100,7 @@ amount = 35
 position = Vector3(-7, 0, -6)
 pickup_kind = "ammo"
 amount = 48
+
+[node name="TrainingBuilding_A" parent="." instance=ExtResource("6_building")]
+position = Vector3(22, 0, -18)
+rotation_degrees = Vector3(0, 14, 0)
