@@ -21,6 +21,7 @@ Status key:
 
 ## Phase 2 — Player and camera
 - [x] Basic WASD movement, sprint, and jump
+- [x] Configurable InputMap actions created at runtime
 - [x] Mouse-look third-person camera
 - [x] Basic low-poly survivor assembled from meshes
 - [x] Third-person-visible weapon placeholder
@@ -68,7 +69,8 @@ Status key:
 - [ ] Level-of-detail and occlusion optimization
 
 ## Phase 6 — Opponents and match flow
-- [ ] Non-player opponent behavior for game testing
+- [x] Simple moving patrol target for aim-tracking practice
+- [ ] Full non-player opponent behavior for game testing
 - [ ] Opponent navigation and basic decision logic
 - [ ] Match preparation and start sequence
 - [ ] Aircraft/parachute entry sequence
