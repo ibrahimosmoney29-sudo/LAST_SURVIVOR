@@ -1,0 +1,222 @@
+extends Node3D
+
+const PLAYER_SCENE := preload("res://scenes/player.tscn")
+const RESOURCE_SCRIPT := preload("res://scripts/resource_node.gd")
+var player: SurvivorController
+var hud: CanvasLayer
+var message_label: Label
+var stats_label: Label
+var inventory_label: Label
+
+func _ready() -> void:
+	_build_environment()
+	_build_ground()
+	_build_landmarks()
+	_spawn_resources()
+	player = PLAYER_SCENE.instantiate()
+	player.position = Vector3(0, 0.1, 8)
+	add_child(player)
+	player.stats_changed.connect(_update_stats)
+	player.inventory_changed.connect(_update_inventory)
+	player.message_changed.connect(_show_message)
+	_build_hud()
+	_update_stats()
+	_update_inventory()
+	_show_message("Explore, gather, and make a safe place.")
+
+func _build_environment() -> void:
+	var world_env := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.68, 0.73, 0.68)
+	env.ambient_light_energy = 0.75
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.55, 0.62, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.48, 0.52, 0.53)
+	env.fog_density = 0.0015
+	world_env.environment = env
+	add_child(world_env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-48, -28, 0)
+	sun.light_energy = 1.15
+	sun.shadow_enabled = true
+	add_child(sun)
+
+func _build_ground() -> void:
+	var ground := StaticBody3D.new()
+	ground.name = "Terrain"
+	var shape_node := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(180, 1, 180)
+	shape_node.shape = shape
+	shape_node.position.y = -0.5
+	ground.add_child(shape_node)
+	var visual := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = shape.size
+	visual.mesh = mesh
+	visual.position.y = -0.5
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.18,0.29,0.16) if GameSession.selected_mode == "WILDERNESS" else Color(0.25,0.27,0.25)
+	mat.roughness = 1.0
+	visual.material_override = mat
+	ground.add_child(visual)
+	add_child(ground)
+
+func _build_landmarks() -> void:
+	if GameSession.selected_mode == "WILDERNESS":
+		for p in [Vector3(-18,0,-16),Vector3(22,0,-22),Vector3(-34,0,20),Vector3(36,0,25),Vector3(4,0,-42),Vector3(-48,0,-34),Vector3(48,0,-38)]:
+			_make_tree(p)
+		_make_box_prop(Vector3(7,2.5,6),Vector3(0,1.25,-34),Color(0.35,0.27,0.18))
+	else:
+		for i in range(5):
+			_make_box_prop(Vector3(8,5,8),Vector3(-34+i*17,2.5,-25-(i%2)*13),Color(0.29,0.31,0.30))
+		_make_box_prop(Vector3(18,0.35,5),Vector3(0,0.18,-5),Color(0.22,0.24,0.23))
+
+func _make_tree(pos: Vector3) -> void:
+	_make_box_prop(Vector3(0.8,5.0,0.8),pos+Vector3(0,2.5,0),Color(0.22,0.13,0.08))
+	var crown := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 2.3
+	mesh.height = 4.6
+	crown.mesh = mesh
+	crown.position = pos+Vector3(0,5.0,0)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.10,0.22,0.12)
+	crown.material_override = mat
+	add_child(crown)
+
+func _make_box_prop(size: Vector3,pos: Vector3,color: Color) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.position = pos
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collision.shape = shape
+	body.add_child(collision)
+	var visual := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	visual.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = 0.9
+	visual.material_override = mat
+	body.add_child(visual)
+	add_child(body)
+	return body
+
+func _spawn_resources() -> void:
+	var spots := [
+		[Vector3(-8,0,-7),"wood",4],[Vector3(12,0,-13),"wood",4],[Vector3(-27,0,5),"wood",4],
+		[Vector3(25,0,8),"stone",3],[Vector3(-15,0,24),"stone",3],[Vector3(4,0,-30),"stone",3],
+		[Vector3(7,0,18),"berries",3],[Vector3(-35,0,-18),"water",2],[Vector3(34,0,-8),"berries",3],
+		[Vector3(40,0,40),"wood",5],[Vector3(-42,0,38),"stone",4]
+	]
+	if GameSession.selected_mode == "APOCALYPSE":
+		spots = [
+			[Vector3(-8,0,-7),"scrap",4],[Vector3(12,0,-13),"cloth",3],[Vector3(-27,0,5),"scrap",4],
+			[Vector3(25,0,8),"water",2],[Vector3(-15,0,24),"berries",2],[Vector3(4,0,-30),"cloth",3],
+			[Vector3(7,0,18),"scrap",5],[Vector3(-35,0,-18),"water",2],[Vector3(34,0,-8),"berries",2],
+			[Vector3(40,0,40),"scrap",4],[Vector3(-42,0,38),"cloth",3]
+		]
+	for item in spots:
+		_create_resource(item[0],str(item[1]),int(item[2]))
+
+func _create_resource(pos: Vector3,kind: String,amount: int) -> void:
+	var node := StaticBody3D.new()
+	node.set_script(RESOURCE_SCRIPT)
+	node.resource_type = kind
+	node.amount = amount
+	node.display_name = kind.capitalize()
+	node.position = pos+Vector3(0,0.8,0)
+	var collision := CollisionShape3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = 1.15
+	collision.shape = shape
+	node.add_child(collision)
+	var visual := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.85
+	mesh.height = 1.7
+	visual.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	match kind:
+		"wood": mat.albedo_color = Color(0.43,0.24,0.12)
+		"stone": mat.albedo_color = Color(0.42,0.45,0.44)
+		"berries": mat.albedo_color = Color(0.62,0.16,0.19)
+		"water": mat.albedo_color = Color(0.12,0.42,0.78)
+		"scrap": mat.albedo_color = Color(0.42,0.48,0.48)
+		"cloth": mat.albedo_color = Color(0.68,0.58,0.37)
+	visual.material_override = mat
+	node.add_child(visual)
+	add_child(node)
+
+func build_shelter(builder: SurvivorController) -> void:
+	if GameSession.selected_mode == "WILDERNESS":
+		if int(builder.inventory.get("wood",0)) < 6:
+			builder.show_message("Need 6 wood to build a shelter.")
+			return
+		builder.inventory["wood"] -= 6
+	else:
+		if int(builder.inventory.get("scrap",0)) < 6 or int(builder.inventory.get("cloth",0)) < 3:
+			builder.show_message("Need 6 scrap and 3 cloth to build a safe shelter.")
+			return
+		builder.inventory["scrap"] -= 6
+		builder.inventory["cloth"] -= 3
+	builder.inventory_changed.emit()
+	var shelter_color := Color(0.34,0.25,0.16) if GameSession.selected_mode == "WILDERNESS" else Color(0.25,0.29,0.30)
+	var shelter := _make_box_prop(Vector3(5.5,2.8,5.5),builder.global_position+Vector3(0,1.4,-6),shelter_color)
+	shelter.name = "PlayerShelter"
+	builder.show_message("Shelter built. Your safe place is taking shape.")
+
+func _build_hud() -> void:
+	hud = CanvasLayer.new()
+	add_child(hud)
+	var panel := ColorRect.new()
+	panel.color = Color(0.025,0.04,0.035,0.78)
+	panel.position = Vector2(18,18)
+	panel.size = Vector2(390,158)
+	hud.add_child(panel)
+	var heading := Label.new()
+	heading.position = Vector2(32,24)
+	heading.text = "LAST_SURVIVOR  /  "+("WILDERNESS" if GameSession.selected_mode=="WILDERNESS" else "AFTER THE FALL")
+	heading.add_theme_font_size_override("font_size",16)
+	panel.add_child(heading)
+	stats_label = Label.new()
+	stats_label.position = Vector2(32,55)
+	stats_label.size = Vector2(350,42)
+	stats_label.add_theme_font_size_override("font_size",15)
+	panel.add_child(stats_label)
+	inventory_label = Label.new()
+	inventory_label.position = Vector2(32,98)
+	inventory_label.size = Vector2(350,48)
+	inventory_label.add_theme_font_size_override("font_size",13)
+	panel.add_child(inventory_label)
+	var controls := Label.new()
+	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	controls.position = Vector2(20,-42)
+	controls.size = Vector2(1000,30)
+	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   B build shelter   F5 save   ESC release mouse"
+	controls.add_theme_color_override("font_color",Color(0.95,0.95,0.88))
+	hud.add_child(controls)
+	message_label = Label.new()
+	message_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	message_label.position = Vector2(-280,190)
+	message_label.size = Vector2(560,36)
+	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	message_label.add_theme_font_size_override("font_size",18)
+	hud.add_child(message_label)
+
+func _update_stats() -> void:
+	if is_instance_valid(stats_label):
+		stats_label.text = "HEALTH %d   HUNGER %d%%   THIRST %d%%" % [player.current_health,int(player.hunger),int(player.thirst)]
+
+func _update_inventory() -> void:
+	if is_instance_valid(inventory_label):
+		var inv := player.inventory
+		inventory_label.text = "WOOD %d  STONE %d  BERRIES %d  WATER %d\nSCRAP %d  CLOTH %d" % [inv.get("wood",0),inv.get("stone",0),inv.get("berries",0),inv.get("water",0),inv.get("scrap",0),inv.get("cloth",0)]
+
+func _show_message(value: String) -> void:
+	if is_instance_valid(message_label):
+		message_label.text = value
