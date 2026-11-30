@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name SurvivorHUD
 
 var ammo_label: Label
 var health_label: Label
