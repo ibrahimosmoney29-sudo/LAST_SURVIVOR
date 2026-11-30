@@ -32,11 +32,12 @@ Status key:
 
 ## Phase 3 — Weapon and combat gameplay
 - [x] Basic hitscan firing
+- [x] Over-shoulder aim mode with camera zoom
 - [x] Magazine and reserve ammunition
 - [x] Timed reload
 - [x] Target hit feedback
 - [ ] Final original weapon models
-- [ ] Aim/zoom behavior appropriate for third-person camera
+- [ ] Refine aim/zoom behavior and add reticle feedback
 - [ ] Weapon switching and weapon categories
 - [ ] Recoil, muzzle flash, impact feedback, and audio
 - [ ] Reload and firing animations
@@ -46,12 +47,14 @@ Status key:
 - [x] Player health
 - [x] Player elimination state
 - [x] Health and ammunition pickups
+- [x] Randomized health/ammo pickup types at respawning spawn points
 - [x] Shrinking safe-zone training mechanic
 - [x] HUD health, ammo, match clock, and zone readout
 - [x] Visible shrinking safe-zone boundary
 - [ ] Full map indicator
 - [ ] Match start and end flow
-- [ ] Loot spawning and inventory
+- [x] Basic respawning health/ammo loot spawning
+- [ ] Full loot inventory and equipment
 - [ ] Equipment and healing item variety
 
 ## Phase 5 — World and environment
