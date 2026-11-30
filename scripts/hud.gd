@@ -3,6 +3,7 @@ class_name SurvivorHUD
 
 var ammo_label: Label
 var health_label: Label
+var medkit_label: Label
 var status_label: Label
 var match_label: Label
 var pickup_label: Label
@@ -27,6 +28,7 @@ func _ready() -> void:
 	add_child(reticle)
 
 	health_label = _make_label("HEALTH 100 / 100", 20, Control.PRESET_TOP_LEFT, Vector2(24, 22), Vector2(240, 34))
+	medkit_label = _make_label("MEDKITS 0  |  Q USE", 15, Control.PRESET_TOP_LEFT, Vector2(24, 54), Vector2(240, 28))
 	match_label = _make_label("MATCH 05:00", 20, Control.PRESET_TOP_WIDE, Vector2(0, 20), Vector2(260, 34))
 	match_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ammo_label = _make_label("24 / 096", 22, Control.PRESET_BOTTOM_RIGHT, Vector2(-190, -74), Vector2(160, 42))
@@ -69,6 +71,11 @@ func update_health(current: int, maximum: int) -> void:
 		health_label.text = "HEALTH  %03d / %03d" % [current, maximum]
 
 
+func update_inventory(medkits: int) -> void:
+	if medkit_label:
+		medkit_label.text = "MEDKITS  %d  |  Q USE" % medkits
+
+
 func update_match(seconds_left: float, zone_radius: float, outside_zone: bool, player_position: Vector3) -> void:
 	if minimap:
 		minimap.set_map_state(player_position, zone_radius)
@@ -81,13 +88,13 @@ func update_match(seconds_left: float, zone_radius: float, outside_zone: bool, p
 		if outside_zone:
 			status_label.text = "WARNING: RETURN TO THE SAFE AREA"
 		else:
-			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   ESC PAUSE"
+			status_label.text = "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   Q MEDKIT   ESC PAUSE"
 
 
 func set_reloading(active: bool) -> void:
 	is_reloading = active
 	if status_label:
-		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   ESC PAUSE"
+		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   Q MEDKIT   ESC PAUSE"
 
 
 func show_pickup(message: String) -> void:
