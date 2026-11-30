@@ -9,7 +9,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 
 - Godot 4 project using the Compatibility renderer
 - Third-person camera with mouse look and adjustable pitch
-- Low-poly survivor placeholder built from 3D meshes
+- Tactical survivor placeholder with helmet, armored vest, pouches, backpack, knee pads, boots, and shoulder armor
 - Third-person-visible placeholder blaster
 - WASD movement, Shift sprinting, and Space jumping
 - Camera-relative movement and character facing
@@ -20,7 +20,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Magazine and reserve ammunition, plus timed reload using R
 - Three stationary practice targets with hit feedback
 - One moving patrol target for tracking practice
-- Training ground with solid cover obstacles, a walk-in building, original pine tree assets, shipping-container cover, and a marked asphalt road
+- Training ground with solid cover obstacles, a walk-in training building, additional field-house structures, a lookout tower landmark, rock-cover clusters, original pine tree assets, shipping-container cover, and intersecting marked asphalt roads
 - HUD with health, ammunition, match clock, safe-zone readout, and a tactical minimap
 - Player health and elimination state
 - Respawning ammunition and medkit pickups
@@ -64,7 +64,7 @@ The files have been committed to GitHub, but this environment does not have the 
 ## Development roadmap
 
 1. Stabilize and test the player controller, camera, and training range
-2. Improve character model, rig, animations, and weapon presentation
+2. Replace the procedural tactical character with a professional original model, rig, animations, and weapon presentation
 3. Add weapon variety, aiming, sound, and feedback
 4. Build an original island environment with buildings and interiors
 5. Add loot, inventory, and equipment
