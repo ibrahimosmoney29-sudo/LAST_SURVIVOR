@@ -30,7 +30,7 @@
 - [ ] Add proper terrain, paths, rivers, hills, interiors, and more distinct areas
 - [ ] Expand crafting into a recipe/inventory interface
 - [ ] Add modular building pieces, doors, storage, and shelter upgrades
-- [ ] Add weather and environmental effects
+- [x] Add cycling clear, fog, and rain weather states with lightweight rain particles
 - [ ] Add wildlife and non-violent environmental challenges
 - [ ] Add scavenging locations, notes, and simple progression objectives in Apocalypse mode
 - [ ] Add sound, music, accessibility, and quality settings
