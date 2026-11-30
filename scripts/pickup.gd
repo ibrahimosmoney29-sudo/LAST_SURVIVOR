@@ -19,5 +19,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.has_method("collect_pickup"):
-		if body.collect_pickup(pickup_kind, amount):
+		if bool(body.call("collect_pickup", pickup_kind, amount)):
 			queue_free()
