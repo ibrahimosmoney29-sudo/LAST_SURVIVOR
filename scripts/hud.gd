@@ -33,7 +33,7 @@ func _ready() -> void:
 	match_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ammo_label = _make_label("24 / 096", 22, Control.PRESET_BOTTOM_RIGHT, Vector2(-190, -74), Vector2(160, 42))
 	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(560, 28))
+	status_label = _make_label("WASD MOVE   SHIFT SPRINT   SPACE JUMP   RMB AIM   R RELOAD   Q MEDKIT   ESC PAUSE", 14, Control.PRESET_BOTTOM_LEFT, Vector2(24, -42), Vector2(720, 28))
 	pickup_label = _make_label("", 16, Control.PRESET_TOP_WIDE, Vector2(0, 64), Vector2(320, 28))
 	pickup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	minimap = MiniMapDisplay.new()
