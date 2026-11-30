@@ -30,11 +30,16 @@ var current_health: int = 100
 var medkit_count: int = 0
 var is_eliminated: bool = false
 var is_aiming: bool = false
+var animation_time: float = 0.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var body_visual: Node3D = $BodyVisual
+@onready var left_leg: MeshInstance3D = $BodyVisual/LeftLeg
+@onready var right_leg: MeshInstance3D = $BodyVisual/RightLeg
+@onready var left_arm: MeshInstance3D = $BodyVisual/LeftArm
+@onready var right_arm: MeshInstance3D = $BodyVisual/RightArm
 
 
 func _ready() -> void:
@@ -112,7 +117,25 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("use_medkit"):
 		_use_medkit()
 
+	_update_limb_animation(delta, move_input.length_squared() > 0.01)
 	move_and_slide()
+
+
+func _update_limb_animation(delta: float, is_moving: bool) -> void:
+	if is_moving and is_on_floor():
+		var animation_speed := 14.0 if Input.is_action_pressed("sprint") else 9.0
+		var swing_amount := 0.62 if Input.is_action_pressed("sprint") else 0.4
+		animation_time += delta * animation_speed
+		var swing := sin(animation_time) * swing_amount
+		left_leg.rotation.x = swing
+		right_leg.rotation.x = -swing
+		left_arm.rotation.x = -swing * 0.28
+		right_arm.rotation.x = swing * 0.28
+	else:
+		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 5.0)
+		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 5.0)
+		left_arm.rotation.x = move_toward(left_arm.rotation.x, 0.0, delta * 5.0)
+		right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 5.0)
 
 
 func _try_fire() -> void:
