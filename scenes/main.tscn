@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_target"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -41,3 +42,12 @@ surface_material_override/0 = SubResource("Material_ground")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0.05, 0)
+
+[node name="TargetDummy_A" parent="." instance=ExtResource("2_target")]
+position = Vector3(0, 1.0, -12)
+
+[node name="TargetDummy_B" parent="." instance=ExtResource("2_target")]
+position = Vector3(5, 1.0, -18)
+
+[node name="TargetDummy_C" parent="." instance=ExtResource("2_target")]
+position = Vector3(-6, 1.0, -22)
