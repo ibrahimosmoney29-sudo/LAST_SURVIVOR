@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+signal ammo_changed(current: int, reserve: int)
+signal reload_state_changed(is_reloading: bool)
+
 @export var walk_speed: float = 5.0
 @export var sprint_speed: float = 8.0
 @export var jump_velocity: float = 4.8
@@ -7,32 +10,44 @@ extends CharacterBody3D
 @export var acceleration: float = 18.0
 @export var fire_rate: float = 0.22
 @export var shot_range: float = 120.0
+@export var magazine_size: int = 24
+@export var reload_duration: float = 1.6
 
 var camera_pitch: float = deg_to_rad(-12.0)
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var fire_timer: float = 0.0
+var reload_timer: float = 0.0
+var ammo_in_magazine: int = 24
+var reserve_ammo: int = 96
+var is_reloading: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var body_visual: MeshInstance3D = $BodyVisual
 
 
 func _ready() -> void:
+	ammo_in_magazine = magazine_size
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotation.y -= event.relative.x * mouse_sensitivity
-		camera_pitch = clamp(
+		camera_pitch = clampf(
 			camera_pitch - event.relative.y * mouse_sensitivity,
 			deg_to_rad(-55.0),
 			deg_to_rad(35.0)
 		)
 		camera_pivot.rotation.x = camera_pitch
 
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif event.keycode == KEY_R:
+			_start_reload()
 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
@@ -43,6 +58,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	fire_timer = maxf(0.0, fire_timer - delta)
+
+	if is_reloading:
+		reload_timer -= delta
+		if reload_timer <= 0.0:
+			_finish_reload()
 
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -69,7 +89,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
 
 	if move_direction.length_squared() > 0.001:
-		look_at(global_position + move_direction, Vector3.UP)
+		body_visual.rotation.y = atan2(-move_direction.x, -move_direction.z)
 
 	if Input.is_key_pressed(KEY_SPACE) and is_on_floor():
 		velocity.y = jump_velocity
@@ -78,9 +98,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _try_fire() -> void:
-	if fire_timer > 0.0:
+	if is_reloading or fire_timer > 0.0:
 		return
+	if ammo_in_magazine <= 0:
+		_start_reload()
+		return
+
 	fire_timer = fire_rate
+	ammo_in_magazine -= 1
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 
 	var screen_center := get_viewport().get_visible_rect().size * 0.5
 	var ray_origin := camera.project_ray_origin(screen_center)
@@ -93,3 +119,21 @@ func _try_fire() -> void:
 		var target: Object = hit.get("collider")
 		if target != null and target.has_method("take_hit"):
 			target.take_hit()
+
+
+func _start_reload() -> void:
+	if is_reloading or ammo_in_magazine >= magazine_size or reserve_ammo <= 0:
+		return
+	is_reloading = true
+	reload_timer = reload_duration
+	reload_state_changed.emit(true)
+
+
+func _finish_reload() -> void:
+	var needed := magazine_size - ammo_in_magazine
+	var loaded := mini(needed, reserve_ammo)
+	ammo_in_magazine += loaded
+	reserve_ammo -= loaded
+	is_reloading = false
+	reload_state_changed.emit(false)
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
