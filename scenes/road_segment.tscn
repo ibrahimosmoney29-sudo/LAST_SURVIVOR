@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="PlaneMesh" id="Road_mesh"]
+size = Vector2(50, 7)
+
+[sub_resource type="StandardMaterial3D" id="Asphalt_material"]
+albedo_color = Color(0.075, 0.085, 0.082, 1.0)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Edge_line_mesh"]
+size = Vector3(50, 0.025, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Edge_line_material"]
+albedo_color = Color(0.78, 0.8, 0.72, 1.0)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Center_dash_mesh"]
+size = Vector3(2.6, 0.03, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Center_line_material"]
+albedo_color = Color(0.88, 0.68, 0.22, 1.0)
+roughness = 0.9
+
+[node name="RoadSegment" type="Node3D"]
+
+[node name="Asphalt" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("Road_mesh")
+surface_material_override/0 = SubResource("Asphalt_material")
+
+[node name="LeftEdgeLine" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.035, -3.1)
+mesh = SubResource("Edge_line_mesh")
+surface_material_override/0 = SubResource("Edge_line_material")
+
+[node name="RightEdgeLine" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.035, 3.1)
+mesh = SubResource("Edge_line_mesh")
+surface_material_override/0 = SubResource("Edge_line_material")
+
+[node name="CenterDash_01" type="MeshInstance3D" parent="."]
+position = Vector3(-21, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_02" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_03" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_04" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_05" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_06" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_07" type="MeshInstance3D" parent="."]
+position = Vector3(15, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
+
+[node name="CenterDash_08" type="MeshInstance3D" parent="."]
+position = Vector3(21, 0.04, 0)
+mesh = SubResource("Center_dash_mesh")
+surface_material_override/0 = SubResource("Center_line_material")
