@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="CylinderShape3D" id="Trunk_shape"]
+radius = 0.24
+height = 2.4
+
+[sub_resource type="CylinderMesh" id="Trunk_mesh"]
+top_radius = 0.2
+bottom_radius = 0.28
+height = 2.4
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Canopy_mesh"]
+top_radius = 0.04
+bottom_radius = 1.25
+height = 3.2
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Bark_material"]
+albedo_color = Color(0.20, 0.16, 0.12, 1.0)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Canopy_material"]
+albedo_color = Color(0.12, 0.22, 0.15, 1.0)
+roughness = 0.96
+
+[node name="PineTree" type="Node3D"]
+
+[node name="Trunk" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trunk"]
+shape = SubResource("Trunk_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trunk"]
+mesh = SubResource("Trunk_mesh")
+surface_material_override/0 = SubResource("Bark_material")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.05, 0)
+mesh = SubResource("Canopy_mesh")
+surface_material_override/0 = SubResource("Canopy_material")
