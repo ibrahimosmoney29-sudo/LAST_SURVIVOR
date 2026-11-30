@@ -17,6 +17,9 @@ signal eliminated
 @export var shot_range: float = 120.0
 @export var magazine_size: int = 24
 @export var reload_duration: float = 1.6
+@export var aim_field_of_view: float = 58.0
+@export var aim_shoulder_offset: float = 0.55
+@export var aim_transition_speed: float = 8.0
 @export var maximum_health: int = 100
 
 var camera_pitch: float = deg_to_rad(-12.0)
@@ -84,6 +87,12 @@ func _physics_process(delta: float) -> void:
 		return
 
 	fire_timer = maxf(0.0, fire_timer - delta)
+	camera.fov = lerpf(camera.fov, aim_field_of_view if is_aiming else 75.0, delta * aim_transition_speed)
+	spring_arm.position.x = move_toward(
+		spring_arm.position.x,
+		aim_shoulder_offset if is_aiming else 0.0,
+		delta * aim_transition_speed * 0.12
+	)
 
 	if is_reloading:
 		reload_timer -= delta
@@ -241,8 +250,6 @@ func _use_medkit() -> void:
 
 
 func _update_aim_state() -> void:
-	camera.fov = 58.0 if is_aiming else 75.0
-	spring_arm.position.x = 0.55 if is_aiming else 0.0
 	if is_aiming:
 		body_visual.rotation.y = camera_pivot.rotation.y
 
