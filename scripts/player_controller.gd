@@ -5,6 +5,7 @@ signal ammo_changed(current: int, reserve: int)
 signal reload_state_changed(is_reloading: bool)
 signal health_changed(current: int, maximum: int)
 signal pickup_collected(message: String)
+signal inventory_changed(medkits: int)
 signal eliminated
 
 @export var walk_speed: float = 5.0
@@ -26,6 +27,7 @@ var ammo_in_magazine: int = 24
 var reserve_ammo: int = 96
 var is_reloading: bool = false
 var current_health: int = 100
+var medkit_count: int = 0
 var is_eliminated: bool = false
 var is_aiming: bool = false
 
@@ -44,6 +46,7 @@ func _ready() -> void:
 	camera_pivot.rotation.x = camera_pitch
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 	health_changed.emit(current_health, maximum_health)
+	inventory_changed.emit(medkit_count)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -106,6 +109,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 	if Input.is_action_just_pressed("reload"):
 		_start_reload()
+	if Input.is_action_just_pressed("use_medkit"):
+		_use_medkit()
 
 	move_and_slide()
 
@@ -177,6 +182,15 @@ func collect_pickup(pickup_kind: String, amount: int) -> bool:
 		pickup_collected.emit("Health +" + str(current_health - previous_health))
 		return true
 
+	if pickup_kind == "medkit":
+		if medkit_count >= 3:
+			return false
+		medkit_count += maxi(1, amount)
+		medkit_count = mini(medkit_count, 3)
+		inventory_changed.emit(medkit_count)
+		pickup_collected.emit("Medkit collected")
+		return true
+
 	if pickup_kind == "ammo":
 		if reserve_ammo >= 180:
 			return false
@@ -187,6 +201,16 @@ func collect_pickup(pickup_kind: String, amount: int) -> bool:
 		return true
 
 	return false
+
+
+func _use_medkit() -> void:
+	if is_eliminated or medkit_count <= 0 or current_health >= maximum_health:
+		return
+	medkit_count -= 1
+	current_health = mini(maximum_health, current_health + 40)
+	health_changed.emit(current_health, maximum_health)
+	inventory_changed.emit(medkit_count)
+	pickup_collected.emit("Medkit used: +40 health")
 
 
 func _update_aim_state() -> void:
@@ -204,6 +228,7 @@ func _configure_input_actions() -> void:
 	_add_key_action("jump", KEY_SPACE)
 	_add_key_action("sprint", KEY_SHIFT)
 	_add_key_action("reload", KEY_R)
+	_add_key_action("use_medkit", KEY_Q)
 
 
 func _add_key_action(action_name: String, keycode: int) -> void:
