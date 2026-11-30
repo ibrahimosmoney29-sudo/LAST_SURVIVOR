@@ -23,7 +23,7 @@ var is_reloading: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
-@onready var body_visual: MeshInstance3D = $BodyVisual
+@onready var body_visual: Node3D = $BodyVisual
 
 
 func _ready() -> void:
