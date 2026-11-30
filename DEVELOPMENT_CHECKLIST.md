@@ -40,7 +40,8 @@ Status key:
 - [x] Target hit feedback
 - [ ] Final original weapon models
 - [ ] Refine aim/zoom behavior and add reticle feedback
-- [ ] Weapon switching and weapon categories
+- [x] Two-slot fictional weapon switching with separate ammunition stores
+- [ ] Expand weapon categories and balance weapon roles
 - [ ] Recoil, muzzle flash, impact feedback, and audio
 - [ ] Reload and firing animations
 - [ ] Weapon attachments and balancing
@@ -128,4 +129,4 @@ Status key:
 
 ## Current milestone note
 
-The repository contains a coded prototype for movement, camera, firing, targets, ammo, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
+The repository contains a coded prototype for movement, camera, firing, two-slot weapon switching, targets, separate weapon ammunition, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
