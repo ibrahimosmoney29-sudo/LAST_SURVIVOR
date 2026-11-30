@@ -5,6 +5,7 @@ var health_label: Label
 var status_label: Label
 var match_label: Label
 var pickup_label: Label
+var is_reloading: bool = false
 
 
 func _ready() -> void:
@@ -57,7 +58,7 @@ func update_match(seconds_left: float, zone_radius: float, outside_zone: bool) -
 		var minutes := int(total_seconds / 60)
 		var seconds := total_seconds % 60
 		match_label.text = "MATCH  %02d:%02d   |   ZONE %.0fm" % [minutes, seconds, zone_radius]
-	if status_label and not status_label.text.begins_with("RELOADING"):
+	if status_label and not is_reloading:
 		if outside_zone:
 			status_label.text = "WARNING: RETURN TO THE SAFE AREA"
 		else:
@@ -65,6 +66,7 @@ func update_match(seconds_left: float, zone_radius: float, outside_zone: bool) -
 
 
 func set_reloading(active: bool) -> void:
+	is_reloading = active
 	if status_label:
 		status_label.text = "RELOADING..." if active else "WASD MOVE   SHIFT SPRINT   SPACE JUMP   R RELOAD"
 
