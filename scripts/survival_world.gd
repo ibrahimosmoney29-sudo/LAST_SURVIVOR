@@ -126,9 +126,9 @@ func _spawn_resources() -> void:
 func _create_resource(pos: Vector3,kind: String,amount: int) -> void:
 	var node := StaticBody3D.new()
 	node.set_script(RESOURCE_SCRIPT)
-	node.resource_type = kind
-	node.amount = amount
-	node.display_name = kind.capitalize()
+	node.set("resource_type", kind)
+	node.set("amount", amount)
+	node.set("display_name", kind.capitalize())
 	node.position = pos+Vector3(0,0.8,0)
 	var collision := CollisionShape3D.new()
 	var shape := SphereShape3D.new()
