@@ -27,7 +27,8 @@ func _ready() -> void:
 func _build_environment() -> void:
 	var world_env := WorldEnvironment.new()
 	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.43,0.59,0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36,0.40,0.41)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.68, 0.73, 0.68)
 	env.ambient_light_energy = 0.75
