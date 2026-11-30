@@ -21,6 +21,7 @@
 - [x] Add a toggleable inventory panel with live resource counts and recipe guidance
 - [x] Expand wilderness forest dressing with procedural tree placement
 - [x] Expand apocalypse scenery with procedural ruined structures
+- [x] Add seeded scattered resource pickups across both maps
 
 ## Still to build
 
