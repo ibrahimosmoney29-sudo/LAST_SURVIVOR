@@ -67,8 +67,8 @@ Status key:
 - [x] Basic cover obstacles
 - [x] First reusable walk-in training building prefab
 - [x] Reusable shipping-container cover asset and map placement
-- [ ] Original island terrain and landscape
-- [x] Expanded training island layout with additional field houses, lookout landmark, rock cover, and intersecting road placement
+- [ ] Original island terrain and landscape (current expanded range still uses a flat test ground)
+- [x] Expanded training-range layout with additional field houses, lookout landmark, rock cover, and intersecting road placement
 - [x] First reusable pine tree asset and perimeter tree placement
 - [x] First marked asphalt road segment
 - [x] Expanded perimeter tree placements and added rock-cover clusters
