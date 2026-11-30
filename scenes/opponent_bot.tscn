@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/opponent_bot.gd" id="1_bot"]
+
+[sub_resource type="CapsuleShape3D" id="BotCollision"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="BotBody"]
+radius = 0.36
+height = 1.55
+
+[sub_resource type="SphereMesh" id="BotHead"]
+radius = 0.22
+height = 0.44
+
+[sub_resource type="StandardMaterial3D" id="BotMaterial"]
+albedo_color = Color(0.24, 0.29, 0.27, 1)
+roughness = 0.88
+
+[node name="TrainingOpponent" type="CharacterBody3D"]
+script = ExtResource("1_bot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("BotCollision")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("BotBody")
+surface_material_override/0 = SubResource("BotMaterial")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.67, 0)
+mesh = SubResource("BotHead")
+surface_material_override/0 = SubResource("BotMaterial")
