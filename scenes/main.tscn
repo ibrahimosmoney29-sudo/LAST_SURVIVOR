@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_target"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="3_main"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
-[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="5_pickup"]
+[ext_resource type="Script" path="res://scripts/loot_spawner.gd" id="5_loot"]
 [ext_resource type="PackedScene" path="res://scenes/training_building.tscn" id="6_building"]
 
 [sub_resource type="Environment" id="Environment_world"]
@@ -91,15 +91,8 @@ position = Vector3(-8, 0, -23)
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("4_hud")
 
-[node name="HealthPickup" parent="." instance=ExtResource("5_pickup")]
-position = Vector3(7, 0, -6)
-pickup_kind = "health"
-amount = 35
-
-[node name="AmmoPickup" parent="." instance=ExtResource("5_pickup")]
-position = Vector3(-7, 0, -6)
-pickup_kind = "ammo"
-amount = 48
+[node name="LootSpawner" type="Node3D" parent="."]
+script = ExtResource("5_loot")
 
 [node name="TrainingBuilding_A" parent="." instance=ExtResource("6_building")]
 position = Vector3(22, 0, -18)
