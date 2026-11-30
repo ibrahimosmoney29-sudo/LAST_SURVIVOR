@@ -62,6 +62,7 @@ Status key:
 - [x] Basic training ground
 - [x] Basic cover obstacles
 - [x] First reusable walk-in training building prefab
+- [x] Reusable shipping-container cover asset and map placement
 - [ ] Original island terrain and landscape
 - [x] First reusable pine tree asset and perimeter tree placement
 - [ ] Expand forests, vegetation, roads, and bridges
