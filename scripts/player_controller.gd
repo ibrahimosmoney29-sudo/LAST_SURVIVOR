@@ -73,6 +73,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_1: _consume("berries", "hunger", 28.0)
 			KEY_2: _consume("water", "thirst", 35.0)
 			KEY_B: _build_shelter()
+			KEY_V: _build_campfire()
 			KEY_C: _craft_bandage()
 			KEY_3: _consume("bandages", "health", 25.0)
 			KEY_F5: _save_game()
@@ -91,7 +92,10 @@ func _physics_process(delta: float) -> void:
 	if sprinting:
 		stamina = maxf(0.0, stamina - 24.0 * delta)
 	else:
-		stamina = minf(100.0, stamina + (15.0 if is_on_floor() else 6.0) * delta)
+		var recovery := 15.0 if is_on_floor() else 6.0
+		if get_parent().has_method("is_near_campfire") and bool(get_parent().call("is_near_campfire", self)):
+			recovery += 12.0
+		stamina = minf(100.0, stamina + recovery * delta)
 	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
 	if direction.length_squared() > 0.001:
@@ -186,6 +190,10 @@ func _craft_bandage() -> void:
 func _build_shelter() -> void:
 	if get_parent().has_method("build_shelter"):
 		get_parent().call("build_shelter", self)
+
+func _build_campfire() -> void:
+	if get_parent().has_method("build_campfire"):
+		get_parent().call("build_campfire", self)
 
 func _save_game() -> void:
 	show_message("Game saved." if GameSession.save_player(self) else "Could not save game.")
