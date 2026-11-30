@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 
@@ -14,6 +14,17 @@ height = 1.8
 albedo_color = Color(0.12, 0.16, 0.22, 1)
 metallic = 0.25
 roughness = 0.72
+
+[sub_resource type="BoxMesh" id="Blaster_body"]
+size = Vector3(0.16, 0.16, 0.62)
+
+[sub_resource type="BoxMesh" id="Blaster_grip"]
+size = Vector3(0.11, 0.24, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="Blaster_material"]
+albedo_color = Color(0.12, 0.18, 0.22, 1)
+metallic = 0.55
+roughness = 0.42
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_controller")
@@ -37,3 +48,16 @@ margin = 0.2
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 current = true
 fov = 75.0
+
+[node name="BlasterVisual" type="Node3D" parent="CameraPivot/SpringArm3D/Camera3D"]
+position = Vector3(0.38, -0.32, -0.72)
+
+[node name="Body" type="MeshInstance3D" parent="CameraPivot/SpringArm3D/Camera3D/BlasterVisual"]
+mesh = SubResource("Blaster_body")
+surface_material_override/0 = SubResource("Blaster_material")
+
+[node name="Grip" type="MeshInstance3D" parent="CameraPivot/SpringArm3D/Camera3D/BlasterVisual"]
+position = Vector3(0, -0.16, 0.12)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("Blaster_grip")
+surface_material_override/0 = SubResource("Blaster_material")
