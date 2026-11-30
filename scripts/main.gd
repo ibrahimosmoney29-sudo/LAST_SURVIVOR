@@ -19,6 +19,11 @@ var zone_material: StandardMaterial3D
 
 
 func _ready() -> void:
+	match_duration = maxf(match_duration, 1.0)
+	zone_shrink_duration = maxf(zone_shrink_duration, 1.0)
+	starting_zone_radius = maxf(starting_zone_radius, 1.0)
+	final_zone_radius = clampf(final_zone_radius, 1.0, starting_zone_radius)
+	zone_damage_per_second = maxf(zone_damage_per_second, 0.0)
 	player.connect("ammo_changed", Callable(hud, "update_ammo"))
 	player.connect("reload_state_changed", Callable(hud, "set_reloading"))
 	player.connect("health_changed", Callable(hud, "update_health"))
