@@ -469,9 +469,9 @@ func _return_to_menu() -> void:
 
 func _build_inventory_panel() -> void:
 	inventory_panel = PanelContainer.new()
-	inventory_panel.position = Vector2(430, 150)
-	inventory_panel.size = Vector2(420, 390)
-	inventory_panel.custom_minimum_size = Vector2(420, 390)
+	inventory_panel.position = Vector2(430, 85)
+	inventory_panel.size = Vector2(460, 600)
+	inventory_panel.custom_minimum_size = Vector2(460, 600)
 	inventory_panel.visible = false
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
@@ -491,6 +491,21 @@ func _build_inventory_panel() -> void:
 	recipes.text = "CRAFTING\nBandage: 2 berries + 1 wood (Wilderness)\nBandage: 2 cloth + 1 berry (Apocalypse)\n\nBUILDING\nShelter: 6 wood OR 6 scrap + 3 cloth\nCampfire: 4 wood + 3 stone OR 4 scrap + 3 cloth\nRest near a campfire for faster stamina recovery."
 	recipes.add_theme_font_size_override("font_size", 14)
 	column.add_child(recipes)
+	var eat_button := Button.new()
+	eat_button.text = "EAT BERRIES  [1]"
+	eat_button.custom_minimum_size = Vector2(0, 36)
+	eat_button.pressed.connect(func(): player._consume("berries", "hunger", 28.0))
+	column.add_child(eat_button)
+	var drink_button := Button.new()
+	drink_button.text = "DRINK WATER  [2]"
+	drink_button.custom_minimum_size = Vector2(0, 36)
+	drink_button.pressed.connect(func(): player._consume("water", "thirst", 35.0))
+	column.add_child(drink_button)
+	var heal_button := Button.new()
+	heal_button.text = "USE BANDAGE  [3]"
+	heal_button.custom_minimum_size = Vector2(0, 36)
+	heal_button.pressed.connect(func(): player._consume("bandages", "health", 25.0))
+	column.add_child(heal_button)
 	var craft_button := Button.new()
 	craft_button.text = "CRAFT BANDAGE  [C]"
 	craft_button.custom_minimum_size = Vector2(0, 38)
