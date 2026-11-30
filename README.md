@@ -4,6 +4,9 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 
 ## Current project systems
 
+- Tactical main menu with Play Training, Settings, and Quit
+- Basic settings for frame-rate cap and fullscreen mode
+
 - Godot 4 project using the Compatibility renderer
 - Third-person camera with mouse look and adjustable pitch
 - Low-poly survivor placeholder built from 3D meshes
@@ -34,6 +37,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 2. Open Godot 4.
 3. In Project Manager, choose **Import** and select the extracted folder's `project.godot`.
 4. Open the project and press **F5** to run.
+5. Choose **PLAY TRAINING** from the main menu.
 
 ## Controls
 
