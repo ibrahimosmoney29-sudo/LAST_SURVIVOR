@@ -21,7 +21,8 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Training ground with solid cover obstacles, a walk-in building, original pine tree assets, and shipping-container cover
 - HUD with health, ammunition, match clock, safe-zone readout, and a tactical minimap
 - Player health and elimination state
-- Collectible health and ammunition supplies with automatic respawning loot locations
+- Respawning ammunition and medkit pickups
+- Medkit inventory with Q-key healing and health restoration
 - A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
 - Escape opens the pause menu; resume, restart, or quit from the menu
 - The HUD displays the main movement and aiming controls
@@ -50,6 +51,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 | Aim | Hold right mouse button |
 | Fire | Left mouse button |
 | Reload | R |
+| Use medkit | Q |
 | Release mouse | Escape |
 | Recapture mouse | Left-click |
 
