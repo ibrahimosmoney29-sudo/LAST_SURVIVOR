@@ -11,8 +11,14 @@ var clock_label: Label
 var inventory_panel: PanelContainer
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
+var weather_label: Label
+var rain_particles: GPUParticles3D
+var weather_state := 0
+var weather_timer := 0.0
 var world_clock := 7.0
 const DAY_LENGTH_SECONDS := 720.0
+const WEATHER_NAMES := ["CLEAR", "FOG", "RAIN"]
+const WEATHER_DURATION := 150.0
 
 func _ready() -> void:
 	_build_environment()
@@ -42,10 +48,19 @@ func _process(delta: float) -> void:
 		var night_color := Color(0.025, 0.045, 0.09)
 		var day_color := Color(0.43, 0.59, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36, 0.40, 0.41)
 		world_environment.environment.background_color = night_color.lerp(day_color, daylight)
+	weather_timer += delta
+	if weather_timer >= WEATHER_DURATION:
+		weather_timer = 0.0
+		weather_state = (weather_state + 1) % WEATHER_NAMES.size()
+		_apply_weather()
+	if is_instance_valid(rain_particles) and is_instance_valid(player):
+		rain_particles.global_position = player.global_position + Vector3(0.0, 13.0, 0.0)
 	if is_instance_valid(clock_label):
 		var hour := int(world_clock)
 		var minute := int((world_clock - float(hour)) * 60.0)
 		clock_label.text = "%02d:%02d  |  DAY %d" % [hour, minute, int(Time.get_ticks_msec() / 1000.0 / DAY_LENGTH_SECONDS) + 1]
+	if is_instance_valid(weather_label):
+		weather_label.text = "WEATHER  /  " + WEATHER_NAMES[weather_state]
 
 func _build_environment() -> void:
 	world_environment = WorldEnvironment.new()
@@ -66,6 +81,54 @@ func _build_environment() -> void:
 	sun.light_energy = 1.15
 	sun.shadow_enabled = true
 	add_child(sun)
+	_build_weather_effects()
+
+func _build_weather_effects() -> void:
+	rain_particles = GPUParticles3D.new()
+	rain_particles.name = "RainParticles"
+	rain_particles.amount = 420
+	rain_particles.lifetime = 1.25
+	rain_particles.emitting = false
+	var process_material := ParticleProcessMaterial.new()
+	process_material.direction = Vector3(0.0, -1.0, 0.0)
+	process_material.initial_velocity_min = 17.0
+	process_material.initial_velocity_max = 23.0
+	process_material.gravity = Vector3(0.0, -9.8, 0.0)
+	process_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	process_material.emission_box_extents = Vector3(38.0, 1.0, 38.0)
+	rain_particles.process_material = process_material
+	var rain_mesh := QuadMesh.new()
+	rain_mesh.size = Vector2(0.025, 0.75)
+	var rain_material := StandardMaterial3D.new()
+	rain_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	rain_material.albedo_color = Color(0.66, 0.76, 0.86, 0.62)
+	rain_mesh.material = rain_material
+	rain_particles.draw_pass_1 = rain_mesh
+	add_child(rain_particles)
+
+func _apply_weather() -> void:
+	if not is_instance_valid(world_environment) or world_environment.environment == null:
+		return
+	var env := world_environment.environment
+	match weather_state:
+		0:
+			env.fog_density = 0.0015
+			env.ambient_light_energy = 0.65
+			rain_particles.emitting = false
+			sun.light_energy = 1.0
+		1:
+			env.fog_density = 0.009
+			env.ambient_light_energy = 0.42
+			rain_particles.emitting = false
+			sun.light_energy = 0.68
+		2:
+			env.fog_density = 0.005
+			env.ambient_light_energy = 0.34
+			rain_particles.emitting = true
+			sun.light_energy = 0.48
+	if is_instance_valid(weather_label):
+		weather_label.text = "WEATHER  /  " + WEATHER_NAMES[weather_state]
 
 func _build_ground() -> void:
 	var ground := StaticBody3D.new()
@@ -234,6 +297,13 @@ func _build_hud() -> void:
 	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	clock_label.add_theme_font_size_override("font_size", 18)
 	hud.add_child(clock_label)
+	weather_label = Label.new()
+	weather_label.position = Vector2(1020, 52)
+	weather_label.size = Vector2(230, 26)
+	weather_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	weather_label.add_theme_font_size_override("font_size", 14)
+	hud.add_child(weather_label)
+	_apply_weather()
 	var heading := Label.new()
 	heading.position = Vector2(32,24)
 	heading.text = "LAST_SURVIVOR  /  "+("WILDERNESS" if GameSession.selected_mode=="WILDERNESS" else "AFTER THE FALL")
