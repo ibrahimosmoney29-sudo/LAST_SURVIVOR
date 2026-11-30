@@ -5,11 +5,15 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.8
 @export var mouse_sensitivity: float = 0.0025
 @export var acceleration: float = 18.0
+@export var fire_rate: float = 0.22
+@export var shot_range: float = 120.0
 
 var camera_pitch: float = deg_to_rad(-12.0)
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+var fire_timer: float = 0.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
+@onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
 
 func _ready() -> void:
@@ -33,9 +37,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			_try_fire()
 
 
 func _physics_process(delta: float) -> void:
+	fire_timer = maxf(0.0, fire_timer - delta)
+
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
@@ -67,3 +75,21 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	move_and_slide()
+
+
+func _try_fire() -> void:
+	if fire_timer > 0.0:
+		return
+	fire_timer = fire_rate
+
+	var screen_center := get_viewport().get_visible_rect().size * 0.5
+	var ray_origin := camera.project_ray_origin(screen_center)
+	var ray_end := ray_origin + camera.project_ray_normal(screen_center) * shot_range
+	var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+
+	if not hit.is_empty():
+		var target: Object = hit.get("collider")
+		if target != null and target.has_method("take_hit"):
+			target.take_hit()
