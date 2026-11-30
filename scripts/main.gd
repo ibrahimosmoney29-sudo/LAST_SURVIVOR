@@ -12,7 +12,10 @@ extends Node3D
 var elapsed_time: float = 0.0
 var damage_accumulator: float = 0.0
 var hud_accumulator: float = 0.0
+var last_ring_radius: float = -1.0
 var match_ended: bool = false
+var zone_ring: MeshInstance3D
+var zone_material: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -23,6 +26,7 @@ func _ready() -> void:
 	player.connect("eliminated", Callable(self, "_on_player_eliminated"))
 	hud.update_ammo(player.ammo_in_magazine, player.reserve_ammo)
 	hud.update_health(player.current_health, player.maximum_health)
+	_create_zone_ring()
 
 
 func _process(delta: float) -> void:
@@ -32,7 +36,11 @@ func _process(delta: float) -> void:
 	elapsed_time = minf(match_duration, elapsed_time + delta)
 	var shrink_progress := clampf(elapsed_time / zone_shrink_duration, 0.0, 1.0)
 	var current_zone_radius := lerpf(starting_zone_radius, final_zone_radius, shrink_progress)
-	var outside_zone := Vector2(player.global_position.x, player.global_position.z).length() > current_zone_radius
+	var player_distance := Vector2(player.global_position.x, player.global_position.z).length()
+	var outside_zone := player_distance > current_zone_radius
+
+	if absf(current_zone_radius - last_ring_radius) >= 0.25:
+		_update_zone_ring(current_zone_radius)
 
 	if outside_zone:
 		damage_accumulator += delta
@@ -50,6 +58,31 @@ func _process(delta: float) -> void:
 	if elapsed_time >= match_duration:
 		match_ended = true
 		hud.show_end_state("TRAINING MATCH COMPLETE")
+
+
+func _create_zone_ring() -> void:
+	zone_ring = MeshInstance3D.new()
+	zone_ring.name = "SafeZoneBoundary"
+	zone_ring.position.y = 0.035
+	zone_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	zone_material = StandardMaterial3D.new()
+	zone_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	zone_material.albedo_color = Color(0.18, 0.72, 0.95, 0.95)
+	zone_material.no_depth_test = true
+	zone_ring.material_override = zone_material
+	add_child(zone_ring)
+	_update_zone_ring(starting_zone_radius)
+
+
+func _update_zone_ring(radius: float) -> void:
+	var ring_mesh := ImmediateMesh.new()
+	ring_mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
+	for point_index in range(97):
+		var angle := TAU * float(point_index) / 96.0
+		ring_mesh.surface_add_vertex(Vector3(cos(angle) * radius, 0.0, sin(angle) * radius))
+	ring_mesh.surface_end()
+	zone_ring.mesh = ring_mesh
+	last_ring_radius = radius
 
 
 func _on_player_eliminated() -> void:
