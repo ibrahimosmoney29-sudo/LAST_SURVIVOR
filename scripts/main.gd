@@ -6,8 +6,8 @@ extends Node3D
 @export var final_zone_radius: float = 12.0
 @export var zone_damage_per_second: float = 5.0
 
-@onready var player: CharacterBody3D = $Player
-@onready var hud: CanvasLayer = $HUD
+@onready var player: SurvivorController = $Player
+@onready var hud: SurvivorHUD = $HUD
 
 var elapsed_time: float = 0.0
 var damage_accumulator: float = 0.0
