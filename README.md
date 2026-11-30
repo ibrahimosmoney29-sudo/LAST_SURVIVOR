@@ -6,7 +6,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 
 1. Open Godot 4 Standard (non-.NET).
 2. Import this folder by selecting `project.godot`.
-3. Open the project and press F6/F5 (or Run Project).
+3. Open the project and press F5 (Run Project).
 4. Choose a survival mode from the main menu.
 
 ## Modes
@@ -50,7 +50,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 
 ## Important status
 
-This is a **playable foundation**, not a finished commercial game. The world props and character are procedural placeholders. The two modes currently share the same core survival loop, with different scenery and resources. Advanced crafting trees, proper animated character models, detailed terrain, weather, wildlife, story missions, sound, and expanded building are future work.
+This is a **playable foundation**, not a finished commercial game. The world props and character are procedural placeholders. The two modes currently share the same core survival loop, with different scenery and resources. Advanced crafting trees, proper animated character models, detailed terrain, wildlife, story missions, sound, and expanded building are future work.
 
 The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available. The project has **not** been launched or runtime-tested here. Please import it into Godot and report any errors from the Output panel so they can be corrected.
 
