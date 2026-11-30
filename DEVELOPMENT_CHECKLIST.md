@@ -22,6 +22,7 @@
 - [x] Expand wilderness forest dressing with procedural tree placement
 - [x] Expand apocalypse scenery with procedural ruined structures
 - [x] Add seeded scattered resource pickups across both maps
+- [x] Add a guided first objective that tracks gathering and shelter construction
 
 ## Still to build
 
