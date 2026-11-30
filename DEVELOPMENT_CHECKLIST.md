@@ -16,6 +16,9 @@
 - [x] Add mode-specific resource sets and simple environment dressing
 - [x] Keep the Compatibility renderer for low-end PC support
 - [x] Update README and control instructions
+- [x] Add a continuous 24-hour day/night cycle with changing sunlight and sky brightness
+- [x] Expand wilderness forest dressing with procedural tree placement
+- [x] Expand apocalypse scenery with procedural ruined structures
 
 ## Still to build
 
@@ -25,7 +28,7 @@
 - [ ] Add proper terrain, paths, rivers, hills, interiors, and more distinct areas
 - [ ] Expand crafting into a recipe/inventory interface
 - [ ] Add modular building pieces, doors, storage, and shelter upgrades
-- [ ] Add day/night cycle and weather
+- [ ] Add weather and environmental effects
 - [ ] Add wildlife and non-violent environmental challenges
 - [ ] Add scavenging locations, notes, and simple progression objectives in Apocalypse mode
 - [ ] Add sound, music, accessibility, and quality settings
