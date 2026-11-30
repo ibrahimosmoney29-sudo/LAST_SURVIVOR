@@ -1,0 +1,84 @@
+[gd_scene load_steps=7 format=3]
+[sub_resource type="BoxShape3D" id="UnitShape"]
+size = Vector3(1, 1, 1)
+[sub_resource type="BoxMesh" id="UnitMesh"]
+size = Vector3(1, 1, 1)
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.38, 0.39, 0.35, 1)
+roughness = 0.96
+[sub_resource type="StandardMaterial3D" id="RoofMat"]
+albedo_color = Color(0.12, 0.15, 0.14, 1)
+roughness = 0.88
+[sub_resource type="BoxMesh" id="GlassMesh"]
+size = Vector3(1, 1, 1)
+[sub_resource type="StandardMaterial3D" id="GlassMat"]
+albedo_color = Color(0.08, 0.16, 0.19, 1)
+metallic = 0.25
+roughness = 0.32
+[node name="FieldHouse" type="Node3D"]
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.12, 0)
+scale = Vector3(10, 0.24, 8)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.7, -4)
+scale = Vector3(10, 3.4, 0.3)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-5, 1.7, 0)
+scale = Vector3(0.3, 3.4, 8)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.7, 0)
+scale = Vector3(0.3, 3.4, 8)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="FrontLeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-3.35, 1.7, 4)
+scale = Vector3(3.3, 3.4, 0.3)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontLeftWall"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontLeftWall"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="FrontRightWall" type="StaticBody3D" parent="."]
+position = Vector3(3.35, 1.7, 4)
+scale = Vector3(3.3, 3.4, 0.3)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontRightWall"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontRightWall"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("WallMat")
+[node name="Roof" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.55, 0)
+scale = Vector3(10.5, 0.3, 8.5)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof"]
+shape = SubResource("UnitShape")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roof"]
+mesh = SubResource("UnitMesh")
+surface_material_override/0 = SubResource("RoofMat")
+[node name="Window_L" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 2.25, 4.17)
+scale = Vector3(1.5, 0.9, 0.04)
+mesh = SubResource("GlassMesh")
+surface_material_override/0 = SubResource("GlassMat")
+[node name="Window_R" type="MeshInstance3D" parent="."]
+position = Vector3(3.3, 2.25, 4.17)
+scale = Vector3(1.5, 0.9, 0.04)
+mesh = SubResource("GlassMesh")
+surface_material_override/0 = SubResource("GlassMat")
