@@ -40,11 +40,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	world_clock = fmod(world_clock + (delta * 24.0 / DAY_LENGTH_SECONDS), 24.0)
 	var daylight := clampf(sin((world_clock - 6.0) / 12.0 * PI), 0.0, 1.0)
+	var weather_light := [1.0, 0.68, 0.48][weather_state]
+	var weather_ambient := [1.0, 0.72, 0.58][weather_state]
 	if is_instance_valid(sun):
 		sun.rotation_degrees.x = world_clock / 24.0 * 360.0 - 90.0
-		sun.light_energy = 0.12 + daylight * 1.05
-	if is_instance_valid(world_environment) and world_environment.environment:
-		world_environment.environment.ambient_light_energy = 0.22 + daylight * 0.55
+		sun.light_energy = (0.12 + daylight * 1.05) * weather_light
+	if is_instance_valid(world_environment) and world_environment.environment != null:
+		world_environment.environment.ambient_light_energy = (0.22 + daylight * 0.55) * weather_ambient
+		world_environment.environment.fog_density = [0.0015, 0.009, 0.005][weather_state]
 		var night_color := Color(0.025, 0.045, 0.09)
 		var day_color := Color(0.43, 0.59, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36, 0.40, 0.41)
 		world_environment.environment.background_color = night_color.lerp(day_color, daylight)
@@ -112,21 +115,10 @@ func _apply_weather() -> void:
 		return
 	var env := world_environment.environment
 	match weather_state:
-		0:
-			env.fog_density = 0.0015
-			env.ambient_light_energy = 0.65
+		0, 1:
 			rain_particles.emitting = false
-			sun.light_energy = 1.0
-		1:
-			env.fog_density = 0.009
-			env.ambient_light_energy = 0.42
-			rain_particles.emitting = false
-			sun.light_energy = 0.68
 		2:
-			env.fog_density = 0.005
-			env.ambient_light_energy = 0.34
 			rain_particles.emitting = true
-			sun.light_energy = 0.48
 	if is_instance_valid(weather_label):
 		weather_label.text = "WEATHER  /  " + WEATHER_NAMES[weather_state]
 
