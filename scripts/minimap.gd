@@ -24,10 +24,11 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.045, 0.055, 0.78), true)
 	draw_arc(center, map_radius, 0.0, TAU, 64, Color(0.72, 0.78, 0.78, 0.8), 1.5)
 
-	var safe_radius := clampf(safe_zone_radius / world_radius, 0.0, 1.0) * map_radius
+	var safe_radius := clampf(safe_zone_radius / maxf(world_radius, 0.001), 0.0, 1.0) * map_radius
 	draw_arc(center, safe_radius, 0.0, TAU, 64, Color(0.18, 0.76, 0.96, 0.95), 2.0)
 
-	var player_offset := Vector2(player_position.x, player_position.z) / world_radius * map_radius
+	var safe_world_radius := maxf(world_radius, 0.001)
+	var player_offset := Vector2(player_position.x, player_position.z) / safe_world_radius * map_radius
 	var player_dot := center + player_offset
 	draw_circle(player_dot, 4.5, Color(1.0, 0.86, 0.28, 1.0))
 	draw_arc(player_dot, 7.0, 0.0, TAU, 24, Color(0.04, 0.05, 0.05, 0.95), 1.0)
