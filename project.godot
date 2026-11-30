@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; LAST_SURVIVOR - early playable prototype
+; LAST_SURVIVOR - third-person survival prototype
 config_version=5
 
 [application]
@@ -8,6 +8,7 @@ run/main_scene="res://scenes/menu.tscn"
 
 [autoload]
 GameSettings="*res://scripts/game_settings.gd"
+GameSession="*res://scripts/game_session.gd"
 
 [display]
 window/size/viewport_width=1280
