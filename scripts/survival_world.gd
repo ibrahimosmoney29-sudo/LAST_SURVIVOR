@@ -11,6 +11,9 @@ var clock_label: Label
 var inventory_panel: PanelContainer
 var objective_label: Label
 var shelter_built := false
+var campfire: Node3D
+var campfire_light: OmniLight3D
+var campfire_time := 0.0
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var weather_label: Label
@@ -55,6 +58,9 @@ func _process(delta: float) -> void:
 		var night_color := Color(0.025, 0.045, 0.09)
 		var day_color := Color(0.43, 0.59, 0.57) if GameSession.selected_mode == "WILDERNESS" else Color(0.36, 0.40, 0.41)
 		world_environment.environment.background_color = night_color.lerp(day_color, daylight)
+	if is_instance_valid(campfire_light):
+		campfire_time += delta
+		campfire_light.light_energy = 1.5 + sin(campfire_time * 8.0) * 0.22 + sin(campfire_time * 13.0) * 0.12
 	weather_timer += delta
 	if weather_timer >= WEATHER_DURATION:
 		weather_timer = 0.0
@@ -276,6 +282,9 @@ func _create_resource(pos: Vector3,kind: String,amount: int) -> void:
 	add_child(node)
 
 func build_shelter(builder: SurvivorController) -> void:
+	if shelter_built:
+		builder.show_message("You have already built your shelter.")
+		return
 	if GameSession.selected_mode == "WILDERNESS":
 		if int(builder.inventory.get("wood",0)) < 6:
 			builder.show_message("Need 6 wood to build a shelter.")
@@ -303,6 +312,61 @@ func build_shelter(builder: SurvivorController) -> void:
 	shelter_built = true
 	_update_objective()
 	builder.show_message("Shelter built with an open entrance. Your safe place is ready.")
+
+func build_campfire(builder: SurvivorController) -> void:
+	if is_instance_valid(campfire):
+		builder.show_message("You already have a campfire.")
+		return
+	if GameSession.selected_mode == "WILDERNESS":
+		if int(builder.inventory.get("wood", 0)) < 4 or int(builder.inventory.get("stone", 0)) < 3:
+			builder.show_message("Campfire needs 4 wood and 3 stone.")
+			return
+		builder.inventory["wood"] -= 4
+		builder.inventory["stone"] -= 3
+	else:
+		if int(builder.inventory.get("scrap", 0)) < 4 or int(builder.inventory.get("cloth", 0)) < 3:
+			builder.show_message("Campfire needs 4 scrap and 3 cloth.")
+			return
+		builder.inventory["scrap"] -= 4
+		builder.inventory["cloth"] -= 3
+	builder.inventory_changed.emit()
+	campfire = Node3D.new()
+	campfire.name = "Campfire"
+	campfire.global_position = builder.global_position + Vector3(0.0, 0.0, -4.0)
+	var stones := 8
+	for i in range(stones):
+		var angle := TAU * float(i) / float(stones)
+		var stone := _make_box_prop(Vector3(0.55, 0.28, 0.42), campfire.global_position + Vector3(cos(angle) * 0.9, 0.14, sin(angle) * 0.9), Color(0.28, 0.30, 0.29))
+		stone.rotation.y = angle
+	var log_a := _make_box_prop(Vector3(1.5, 0.18, 0.2), campfire.global_position + Vector3(0.0, 0.22, 0.0), Color(0.30, 0.16, 0.08))
+	log_a.rotation.y = 0.55
+	var log_b := _make_box_prop(Vector3(1.5, 0.18, 0.2), campfire.global_position + Vector3(0.0, 0.32, 0.0), Color(0.30, 0.16, 0.08))
+	log_b.rotation.y = -0.55
+	var flame := MeshInstance3D.new()
+	var flame_mesh := SphereMesh.new()
+	flame_mesh.radius = 0.42
+	flame_mesh.height = 0.9
+	flame.mesh = flame_mesh
+	flame.position = campfire.global_position + Vector3(0.0, 0.78, 0.0)
+	var flame_material := StandardMaterial3D.new()
+	flame_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flame_material.albedo_color = Color(1.0, 0.34, 0.06)
+	flame_material.emission_enabled = true
+	flame_material.emission = Color(1.0, 0.18, 0.025)
+	flame_material.emission_energy_multiplier = 2.2
+	flame.material_override = flame_material
+	add_child(flame)
+	campfire_light = OmniLight3D.new()
+	campfire_light.position = campfire.global_position + Vector3(0.0, 1.1, 0.0)
+	campfire_light.light_color = Color(1.0, 0.48, 0.19)
+	campfire_light.light_energy = 1.6
+	campfire_light.omni_range = 11.0
+	add_child(campfire_light)
+	add_child(campfire)
+	builder.show_message("Campfire built. Rest nearby to recover stamina faster.")
+
+func is_near_campfire(survivor: Node3D) -> bool:
+	return is_instance_valid(campfire) and survivor.global_position.distance_to(campfire.global_position) <= 9.0
 
 func _build_hud() -> void:
 	hud = CanvasLayer.new()
@@ -352,7 +416,7 @@ func _build_hud() -> void:
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.position = Vector2(20,-42)
 	controls.size = Vector2(1000,30)
-	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   C craft bandage   3 heal   B build shelter   I inventory   F5 save"
+	controls.text = "WASD move   SHIFT run   SPACE jump   E gather   1 eat   2 drink   C craft bandage   3 heal   B shelter   V campfire   I inventory   F5 save"
 	controls.add_theme_color_override("font_color",Color(0.95,0.95,0.88))
 	hud.add_child(controls)
 	message_label = Label.new()
@@ -385,7 +449,7 @@ func _build_inventory_panel() -> void:
 	var divider := HSeparator.new()
 	column.add_child(divider)
 	var recipes := Label.new()
-	recipes.text = "CRAFTING\nBandage: C\nWilderness: 2 berries + 1 wood\nApocalypse: 2 cloth + 1 berry\n\nBUILDING\nShelter: B\nWilderness: 6 wood\nApocalypse: 6 scrap + 3 cloth\n\nPress I to close this panel."
+	recipes.text = "CRAFTING\nBandage: C\nWilderness: 2 berries + 1 wood\nApocalypse: 2 cloth + 1 berry\n\nBUILDING\nShelter: B\nWilderness: 6 wood\nApocalypse: 6 scrap + 3 cloth\n\nCAMPFIRE: V\nWilderness: 4 wood + 3 stone\nApocalypse: 4 scrap + 3 cloth\nRest nearby for faster stamina recovery.\n\nPress I to close this panel."
 	recipes.add_theme_font_size_override("font_size", 15)
 	column.add_child(recipes)
 	hud.add_child(inventory_panel)
