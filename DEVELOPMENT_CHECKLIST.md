@@ -25,6 +25,7 @@ Status key:
 - [x] Mouse-look third-person camera
 - [x] Basic low-poly survivor assembled from meshes
 - [x] Third-person-visible weapon placeholder
+- [x] Improved tactical survivor silhouette with helmet, vest, pouches, backpack, knee pads, boots, and shoulder armor (procedural placeholder)
 - [ ] Professional original character model and rig
 - [x] Basic procedural limb movement for walking and sprinting
 - [ ] Professional walk, run, jump, land, and idle animations
@@ -67,8 +68,10 @@ Status key:
 - [x] First reusable walk-in training building prefab
 - [x] Reusable shipping-container cover asset and map placement
 - [ ] Original island terrain and landscape
+- [x] Expanded training island layout with additional field houses, lookout landmark, rock cover, and intersecting road placement
 - [x] First reusable pine tree asset and perimeter tree placement
 - [x] First marked asphalt road segment
+- [x] Expanded perimeter tree placements and added rock-cover clusters
 - [ ] Expand forests, vegetation, roads, and bridges
 - [ ] Buildings, interiors, and landmarks
 - [ ] Environment props and lighting polish
@@ -130,4 +133,4 @@ Status key:
 
 ## Current milestone note
 
-The repository contains a coded prototype for movement, camera, firing, two-slot weapon switching, separate weapon ammunition, a first basic training opponent, targets, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
+The repository contains a coded prototype for movement, camera, firing, two-slot weapon switching, separate weapon ammunition, a first basic training opponent, an upgraded tactical character placeholder, expanded landmark layout, targets, reload, health, pickups, a shrinking safe-zone mechanic, and a basic HUD. These systems have not yet been verified in the Godot runtime on the target PC. Do not mark them as fully tested until that check is complete.
