@@ -34,7 +34,7 @@ func _ready() -> void:
 	_configure_inputs()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
-	var old_weapon := get_node_or_null("BodyVisual/BlasterVisual")
+	var old_weapon := get_node_or_null("BodyVisual/BlasterVisual") as Node3D
 	if old_weapon:
 		old_weapon.visible = false
 	var saved := GameSession.load_player()
@@ -171,7 +171,7 @@ func _craft_bandage() -> void:
 
 func _build_shelter() -> void:
 	if get_parent().has_method("build_shelter"):
-		get_parent().build_shelter(self)
+		get_parent().call("build_shelter", self)
 
 func _save_game() -> void:
 	show_message("Game saved." if GameSession.save_player(self) else "Could not save game.")
