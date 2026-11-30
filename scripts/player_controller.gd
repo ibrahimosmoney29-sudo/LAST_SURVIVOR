@@ -113,10 +113,10 @@ func _physics_process(delta: float) -> void:
 
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 
-	var camera_basis: Basis = camera_pivot.global_transform.basis
-	var move_direction: Vector3 = camera_basis * Vector3(move_input.x, 0.0, move_input.y)
-	move_direction.y = 0.0
-	move_direction = move_direction.normalized()
+	# Use camera yaw only. Including camera pitch here makes forward movement
+	# progressively slower when the player looks up or down.
+	var move_direction := Vector3(move_input.x, 0.0, move_input.y)
+	move_direction = move_direction.rotated(Vector3.UP, camera_pivot.global_rotation.y).normalized()
 
 	var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	var target_velocity := move_direction * target_speed
