@@ -20,7 +20,7 @@
 - [x] Add sprint stamina drain, recovery, HUD display, and save/load support
 - [x] Add a toggleable inventory panel with live resource counts and recipe guidance
 - [x] Add clickable inventory actions for eating, drinking, healing, crafting, shelter, and campfire
-- [x] Expand wilderness forest dressing with procedural tree placement
+- [x] Expand wilderness forest dressing with procedural tree placement\n- [x] Improve tree silhouettes with tapered trunks, branches, layered foliage, and natural color variation
 - [x] Expand apocalypse scenery with procedural ruined structures
 - [x] Add seeded scattered resource pickups across both maps
 - [x] Add a guided first objective that tracks gathering and shelter construction
