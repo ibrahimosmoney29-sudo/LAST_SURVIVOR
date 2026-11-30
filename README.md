@@ -16,7 +16,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 
 ## Current playable systems
 
-- Third-person player movement, mouse-look camera, sprinting, and jumping
+- Third-person player movement, mouse-look camera, sprinting, jumping, and stamina management
 - Two-mode main menu
 - Gathering resources by looking at them and pressing E
 - Hunger, thirst, and health
@@ -34,7 +34,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 | Action | Control |
 |---|---|
 | Move | W A S D |
-| Sprint | Shift |
+| Sprint (uses stamina; recovers while resting) | Shift |
 | Jump | Space |
 | Look | Mouse |
 | Gather / interact | E |
