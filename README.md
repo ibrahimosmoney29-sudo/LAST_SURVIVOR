@@ -23,7 +23,8 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Eating berries (1) and drinking water (2)
 - Crafting bandages (C), then using them to restore health (3)
 - Building a basic shelter (B)
-- Save player position, needs, health, and inventory (F5)
+- Save player position, needs, health, stamina, and inventory (F5)
+- Toggle a detailed inventory and crafting reference panel (I)
 - Mode-specific resource types and environment dressing
 - Continuous day/night cycle with changing sunlight and sky brightness
 - Expanded procedural forest and abandoned-ruin scenery
@@ -38,6 +39,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 | Jump | Space |
 | Look | Mouse |
 | Gather / interact | E |
+| Inventory and recipe reference | I |
 | Eat berries | 1 |
 | Drink water | 2 |
 | Craft bandage | C |
