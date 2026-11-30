@@ -26,7 +26,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Respawning ammunition and medkit pickups
 - Medkit inventory with Q-key healing and health restoration
 - A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
-- Escape opens the pause menu; resume, restart, or quit from the menu
+- Escape opens the pause menu; resume, restart, return to main menu, or quit
 - The HUD displays the main movement and aiming controls
 
 ## Requirements
