@@ -23,6 +23,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 - Eating berries (1) and drinking water (2)
 - Crafting bandages (C), then using them to restore health (3)
 - Building a basic shelter from separate floor, wall, and roof pieces (B)
+- Building a campfire (V); resting nearby speeds up stamina recovery
 - A guided first objective that tracks supplies gathered and shelter completion
 - Save player position, needs, health, stamina, and inventory (F5)
 - Toggle a detailed inventory and crafting reference panel (I)
@@ -46,6 +47,7 @@ A third-person survival game prototype made with Godot 4. The project now has tw
 | Craft bandage | C |
 | Use bandage | 3 |
 | Build shelter | B |
+| Build campfire | V |
 | Save | F5 |
 | Release / capture mouse | Escape / left-click |
 
