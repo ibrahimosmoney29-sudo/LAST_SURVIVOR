@@ -48,7 +48,8 @@ Status key:
 - [x] Health and ammunition pickups
 - [x] Shrinking safe-zone training mechanic
 - [x] HUD health, ammo, match clock, and zone readout
-- [ ] Visual safe-zone boundary and map indicator
+- [x] Visible shrinking safe-zone boundary
+- [ ] Full map indicator
 - [ ] Match start and end flow
 - [ ] Loot spawning and inventory
 - [ ] Equipment and healing item variety
