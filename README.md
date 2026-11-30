@@ -1,46 +1,31 @@
 # LAST_SURVIVOR
 
-An original third-person survival-shooter prototype built with Godot 4 and GDScript. The selected direction is third-person-only camera gameplay, realistic tactical presentation, and eventual solo and squad modes. This remains an in-progress prototype, not a finished battle-royale game.
+A third-person survival game prototype made with Godot 4. The project now has two selectable survival settings: Wilderness Survival and Apocalypse Survival. The focus is exploration, gathering, crafting, managing survival needs, and building a shelter rather than shooting.
 
-## Current project systems
+## Play
 
-- Tactical main menu with Play Training, Settings, and Quit
-- Persistent settings for frame-rate cap, fullscreen mode, and mouse sensitivity
+1. Open Godot 4 Standard (non-.NET).
+2. Import this folder by selecting `project.godot`.
+3. Open the project and press F6/F5 (or Run Project).
+4. Choose a survival mode from the main menu.
 
-- Godot 4 project using the Compatibility renderer
-- Third-person camera with mouse look and adjustable pitch
-- Tactical survivor placeholder with helmet, armored vest, pouches, backpack, knee pads, boots, and shoulder armor
-- Third-person-visible placeholder blaster
-- WASD movement, Shift sprinting, and Space jumping
-- Camera-relative movement and character facing, using yaw-only movement direction so looking up/down does not alter horizontal movement speed
-- Basic procedural limb movement for walking and sprinting
-- Atmospheric distance fog in the training environment
-- Hitscan practice firing with center-screen reticle
-- Right-mouse over-shoulder aiming with a closer camera field of view
-- Magazine and reserve ammunition, plus timed reload using R
-- Three stationary practice targets with hit feedback
-- One moving patrol target for tracking practice
-- Training ground with solid cover obstacles, a walk-in training building, additional field-house structures, a lookout tower landmark, rock-cover clusters, original pine tree assets, shipping-container cover, and intersecting marked asphalt roads
-- HUD with health, ammunition, match clock, safe-zone readout, and a tactical minimap
-- Player health and elimination state
-- Respawning ammunition and medkit pickups
-- Medkit inventory with Q-key healing and health restoration
-- A shrinking safe-zone training mechanic with a visible boundary and damage outside the safe area
-- Escape opens the pause menu; resume, restart, return to main menu, or quit
-- The HUD displays the main movement and aiming controls
+## Modes
 
-## Requirements
+- **Wilderness Survival:** a forested environment with wood, stone, berries, and water to collect.
+- **Apocalypse Survival:** an abandoned settlement with scrap, cloth, berries, and water to scavenge.
 
-- Godot 4.x Standard (non-.NET)
-- Windows, Linux, or macOS
+## Current playable systems
 
-## Run
-
-1. Download the repository ZIP and extract it.
-2. Open Godot 4.
-3. In Project Manager, choose **Import** and select the extracted folder's `project.godot`.
-4. Open the project and press **F5** to run.
-5. Choose **PLAY TRAINING** from the main menu.
+- Third-person player movement, mouse-look camera, sprinting, and jumping
+- Two-mode main menu
+- Gathering resources by looking at them and pressing E
+- Hunger, thirst, and health
+- Eating berries (1) and drinking water (2)
+- Crafting bandages (C), then using them to restore health (3)
+- Building a basic shelter (B)
+- Save player position, needs, health, and inventory (F5)
+- Mode-specific resource types and environment dressing
+- Compatibility renderer for modest PC hardware
 
 ## Controls
 
@@ -50,31 +35,23 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 | Sprint | Shift |
 | Jump | Space |
 | Look | Mouse |
-| Aim | Hold right mouse button |
-| Fire | Left mouse button |
-| Reload | R |
-| Use medkit | Q |
-| Release mouse | Escape |
-| Recapture mouse | Left-click |
+| Gather / interact | E |
+| Eat berries | 1 |
+| Drink water | 2 |
+| Craft bandage | C |
+| Use bandage | 3 |
+| Build shelter | B |
+| Save | F5 |
+| Release / capture mouse | Escape / left-click |
 
-## Current testing status
+## Important status
 
-The files have been committed to GitHub. A static integrity pass checked all 14 scene files: declared resource counts match and all external scene resource paths resolve to files in the repository. This is not a Godot parser or runtime test. This environment does not have the Godot editor/runtime available to launch the project, so gameplay behavior and performance still require a test on the target PC. Report any errors from Godot's Output panel so they can be fixed.
+This is a **playable foundation**, not a finished commercial game. The world props and character are procedural placeholders. The two modes currently share the same core survival loop, with different scenery and resources. Advanced crafting trees, proper animated character models, detailed terrain, weather, wildlife, story missions, sound, and expanded building are future work.
 
-## Development roadmap
+The files have been committed to GitHub, but this environment does not have the Godot editor/runtime available. The project has **not** been launched or runtime-tested here. Please import it into Godot and report any errors from the Output panel so they can be corrected.
 
-1. Stabilize and test the player controller, camera, and training range
-2. Replace the procedural tactical character with a professional original model, rig, animations, and weapon presentation
-3. Add weapon variety, aiming, sound, and feedback
-4. Build an original island environment with buildings and interiors
-5. Add loot, inventory, and equipment
-6. Expand match flow, safe-zone behavior, and AI opponents
-7. Build lobby, menus, settings, and audio
-8. Research and implement solo/squad multiplayer architecture
-9. Optimize, test, and prepare a Windows release
+## Performance
 
-## Performance direction
+The project uses Godot's Compatibility renderer and intentionally simple geometry as a starting point for PCs with integrated graphics and 8 GB RAM. Actual frame rate still needs to be checked on the target PC.
 
-The project uses Godot's Compatibility renderer as a starting point for modest PCs. Visual quality and frame rate must be profiled on the target computer before increasing asset complexity. The current character and weapon are simple placeholders, not final production assets.
-
-All game code and art should be original or properly licensed. LAST_SURVIVOR is not affiliated with Garena or Free Fire.
+All game code and artwork should be original or properly licensed. LAST_SURVIVOR is an independent project and is not affiliated with any existing game publisher.
