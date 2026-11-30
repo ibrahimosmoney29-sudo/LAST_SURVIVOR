@@ -224,7 +224,7 @@ func _build_hud() -> void:
 	var panel := ColorRect.new()
 	panel.color = Color(0.025,0.04,0.035,0.78)
 	panel.position = Vector2(18,18)
-	panel.size = Vector2(390,158)
+	panel.size = Vector2(410,174)
 	hud.add_child(panel)
 	clock_label = Label.new()
 	clock_label.position = Vector2(1020, 24)
@@ -239,12 +239,12 @@ func _build_hud() -> void:
 	panel.add_child(heading)
 	stats_label = Label.new()
 	stats_label.position = Vector2(32,55)
-	stats_label.size = Vector2(350,42)
+	stats_label.size = Vector2(370,48)
 	stats_label.add_theme_font_size_override("font_size",15)
 	panel.add_child(stats_label)
 	inventory_label = Label.new()
-	inventory_label.position = Vector2(32,98)
-	inventory_label.size = Vector2(350,48)
+	inventory_label.position = Vector2(32,112)
+	inventory_label.size = Vector2(370,48)
 	inventory_label.add_theme_font_size_override("font_size",13)
 	panel.add_child(inventory_label)
 	var controls := Label.new()
@@ -264,7 +264,7 @@ func _build_hud() -> void:
 
 func _update_stats() -> void:
 	if is_instance_valid(stats_label):
-		stats_label.text = "HEALTH %d   HUNGER %d%%   THIRST %d%%" % [player.current_health,int(player.hunger),int(player.thirst)]
+		stats_label.text = "HEALTH %d   STAMINA %d%%\nHUNGER %d%%   THIRST %d%%" % [player.current_health,int(player.stamina),int(player.hunger),int(player.thirst)]
 
 func _update_inventory() -> void:
 	if is_instance_valid(inventory_label):
