@@ -7,10 +7,10 @@ func save_player(player: Node3D) -> bool:
 	var data := {
 		"mode": selected_mode,
 		"position": [player.global_position.x, player.global_position.y, player.global_position.z],
-		"health": player.current_health,
-		"hunger": player.hunger,
-		"thirst": player.thirst,
-		"inventory": player.inventory
+		"health": player.get("current_health"),
+		"hunger": player.get("hunger"),
+		"thirst": player.get("thirst"),
+		"inventory": player.get("inventory")
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
