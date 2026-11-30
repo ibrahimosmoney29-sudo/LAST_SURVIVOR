@@ -14,7 +14,7 @@ signal message_changed(text: String)
 var current_health := 100
 var hunger := 100.0
 var thirst := 100.0
-var inventory: Dictionary = {"wood": 0, "stone": 0, "berries": 0, "water": 0, "scrap": 0, "cloth": 0}
+var inventory: Dictionary = {"wood": 0, "stone": 0, "berries": 0, "water": 0, "scrap": 0, "cloth": 0, "bandages": 0}
 var gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var camera_pitch := deg_to_rad(-12.0)
 var needs_tick := 0.0
@@ -68,6 +68,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_1: _consume("berries", "hunger", 28.0)
 			KEY_2: _consume("water", "thirst", 35.0)
 			KEY_B: _build_shelter()
+			KEY_C: _craft_bandage()
+			KEY_3: _consume("bandages", "health", 25.0)
 			KEY_F5: _save_game()
 			KEY_ESCAPE:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
@@ -141,12 +143,31 @@ func _consume(kind: String, stat: String, value: float) -> void:
 		return
 	if stat == "hunger":
 		hunger = minf(100.0, hunger + value)
-	else:
+	elif stat == "thirst":
 		thirst = minf(100.0, thirst + value)
+	else:
+		current_health = mini(maximum_health, current_health + int(value))
 	inventory[kind] -= 1
 	inventory_changed.emit()
 	stats_changed.emit()
 	show_message("Used %s." % kind)
+
+func _craft_bandage() -> void:
+	if GameSession.selected_mode == "WILDERNESS":
+		if int(inventory.get("berries",0)) < 2 or int(inventory.get("wood",0)) < 1:
+			show_message("Crafting needs 2 berries and 1 wood.")
+			return
+		inventory["berries"] -= 2
+		inventory["wood"] -= 1
+	else:
+		if int(inventory.get("cloth",0)) < 2 or int(inventory.get("berries",0)) < 1:
+			show_message("Crafting needs 2 cloth and 1 berry.")
+			return
+		inventory["cloth"] -= 2
+		inventory["berries"] -= 1
+	inventory["bandages"] = int(inventory.get("bandages",0)) + 1
+	inventory_changed.emit()
+	show_message("Bandage crafted. Press 3 to use it.")
 
 func _build_shelter() -> void:
 	if get_parent().has_method("build_shelter"):
