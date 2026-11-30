@@ -55,6 +55,7 @@ Status key:
 - [x] Tactical minimap with player and safe-zone markers
 - [ ] Match start and end flow
 - [x] Basic respawning health/ammo loot spawning
+- [x] Basic medkit inventory and healing item use
 - [ ] Full loot inventory and equipment
 - [ ] Equipment and healing item variety
 
