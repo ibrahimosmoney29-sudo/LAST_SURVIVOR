@@ -19,6 +19,7 @@
 - [x] Add a continuous 24-hour day/night cycle with changing sunlight and sky brightness
 - [x] Add sprint stamina drain, recovery, HUD display, and save/load support
 - [x] Add a toggleable inventory panel with live resource counts and recipe guidance
+- [x] Add clickable inventory actions for eating, drinking, healing, crafting, shelter, and campfire
 - [x] Expand wilderness forest dressing with procedural tree placement
 - [x] Expand apocalypse scenery with procedural ruined structures
 - [x] Add seeded scattered resource pickups across both maps
