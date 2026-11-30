@@ -12,7 +12,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Tactical survivor placeholder with helmet, armored vest, pouches, backpack, knee pads, boots, and shoulder armor
 - Third-person-visible placeholder blaster
 - WASD movement, Shift sprinting, and Space jumping
-- Camera-relative movement and character facing
+- Camera-relative movement and character facing, using yaw-only movement direction so looking up/down does not alter horizontal movement speed
 - Basic procedural limb movement for walking and sprinting
 - Atmospheric distance fog in the training environment
 - Hitscan practice firing with center-screen reticle
