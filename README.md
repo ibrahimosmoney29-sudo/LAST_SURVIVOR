@@ -15,7 +15,7 @@ An original third-person survival-shooter prototype built with Godot 4 and GDScr
 - Magazine and reserve ammunition, plus timed reload using R
 - Three stationary practice targets with hit feedback
 - One moving patrol target for tracking practice
-- Training ground with solid cover obstacles and a walk-in building
+- Training ground with solid cover obstacles, a walk-in building, and a ring of original pine tree assets
 - HUD with health, ammunition, match clock, safe-zone readout, and a tactical minimap
 - Player health and elimination state
 - Collectible health and ammunition supplies with automatic respawning loot locations
