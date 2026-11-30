@@ -1,9 +1,9 @@
 ; Engine configuration file.
-; LAST_SURVIVOR - third-person survival prototype
+; AFTERLAND - third-person survival game
 config_version=5
 
 [application]
-config/name="LAST_SURVIVOR"
+config/name="AFTERLAND"
 run/main_scene="res://scenes/menu.tscn"
 
 [autoload]
