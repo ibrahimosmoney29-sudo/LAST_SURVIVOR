@@ -18,6 +18,7 @@ Status key:
 - [x] Add a training environment and cover
 - [x] Audit player, HUD, settings, pickup, loot, opponent, and main-scene references
 - [x] Fix camera-relative movement so looking up or down does not distort movement speed
+- [x] Verify all 14 scene files have consistent declared resource counts and no missing external resource paths
 - [!] Import and run the current project in Godot 4.7.2 on the target PC
 - [ ] Fix any import, parser, or runtime errors discovered during the user's test
 
