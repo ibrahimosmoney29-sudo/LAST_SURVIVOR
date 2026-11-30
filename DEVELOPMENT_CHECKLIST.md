@@ -16,8 +16,10 @@ Status key:
 - [x] Create main and player scenes
 - [x] Add a third-person player controller
 - [x] Add a training environment and cover
-- [!] Import and run the current project in Godot
-- [ ] Fix any import, parser, or runtime errors discovered
+- [x] Audit player, HUD, settings, pickup, loot, opponent, and main-scene references
+- [x] Fix camera-relative movement so looking up or down does not distort movement speed
+- [!] Import and run the current project in Godot 4.7.2 on the target PC
+- [ ] Fix any import, parser, or runtime errors discovered during the user's test
 
 ## Phase 2 — Player and camera
 - [x] Basic WASD movement, sprint, and jump
