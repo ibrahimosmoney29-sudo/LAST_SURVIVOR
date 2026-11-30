@@ -79,6 +79,7 @@ Status key:
 - [ ] Spectating and results screens
 
 ## Phase 7 — Menus and presentation
+- [x] Basic in-game pause menu with resume, restart, and quit
 - [ ] Main menu and lobby
 - [ ] Character and equipment screens
 - [ ] Settings and graphics options
