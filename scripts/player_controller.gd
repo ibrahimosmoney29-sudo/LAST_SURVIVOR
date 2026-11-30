@@ -14,6 +14,7 @@ signal message_changed(text: String)
 var current_health := 100
 var hunger := 100.0
 var thirst := 100.0
+var stamina := 100.0
 var inventory: Dictionary = {"wood": 0, "stone": 0, "berries": 0, "water": 0, "scrap": 0, "cloth": 0, "bandages": 0}
 var gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var camera_pitch := deg_to_rad(-12.0)
@@ -42,6 +43,7 @@ func _ready() -> void:
 		var p: Array = saved.get("position", [0.0, 0.1, 8.0])
 		global_position = Vector3(float(p[0]), float(p[1]), float(p[2]))
 		current_health = int(saved.get("health", 100))
+		stamina = clampf(float(saved.get("stamina", 100.0)), 0.0, 100.0)
 		hunger = float(saved.get("hunger", 100.0))
 		thirst = float(saved.get("thirst", 100.0))
 		var stored = saved.get("inventory", {})
@@ -81,7 +83,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := Vector3(move_input.x, 0.0, move_input.y).rotated(Vector3.UP, camera_pivot.global_rotation.y).normalized()
-	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+	var sprinting := Input.is_action_pressed("sprint") and stamina > 1.0 and move_input.length_squared() > 0.01
+	var speed := sprint_speed if sprinting else walk_speed
+	if sprinting:
+		stamina = maxf(0.0, stamina - 24.0 * delta)
+	else:
+		stamina = minf(100.0, stamina + (15.0 if is_on_floor() else 6.0) * delta)
 	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
 	if direction.length_squared() > 0.001:
@@ -104,7 +111,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_animation(delta: float, moving: bool) -> void:
 	if moving and is_on_floor():
-		animation_time += delta * (13.0 if Input.is_action_pressed("sprint") else 8.0)
+		animation_time += delta * (13.0 if Input.is_action_pressed("sprint") and stamina > 0.0 else 8.0)
 		var swing := sin(animation_time) * 0.42
 		left_leg.rotation.x = swing
 		right_leg.rotation.x = -swing
