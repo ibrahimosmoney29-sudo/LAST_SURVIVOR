@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name SurvivorController
 
 signal ammo_changed(current: int, reserve: int)
+signal weapon_changed(weapon_name: String)
 signal reload_state_changed(is_reloading: bool)
 signal health_changed(current: int, maximum: int)
 signal pickup_collected(message: String)
@@ -28,6 +29,12 @@ var fire_timer: float = 0.0
 var reload_timer: float = 0.0
 var ammo_in_magazine: int = 24
 var reserve_ammo: int = 96
+var current_weapon_slot: int = 1
+var weapon_name: String = "ARC RIFLE"
+var primary_ammo: int = 24
+var primary_reserve: int = 96
+var secondary_ammo: int = 12
+var secondary_reserve: int = 60
 var is_reloading: bool = false
 var current_health: int = 100
 var medkit_count: int = 0
@@ -49,6 +56,8 @@ func _ready() -> void:
 	mouse_sensitivity = GameSettings.mouse_sensitivity
 	_configure_input_actions()
 	ammo_in_magazine = magazine_size
+	primary_ammo = magazine_size
+	primary_reserve = reserve_ammo
 	current_health = maximum_health
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
@@ -125,6 +134,10 @@ func _physics_process(delta: float) -> void:
 		_start_reload()
 	if Input.is_action_just_pressed("use_medkit"):
 		_use_medkit()
+	if Input.is_action_just_pressed("weapon_primary"):
+		_switch_weapon(1)
+	if Input.is_action_just_pressed("weapon_secondary"):
+		_switch_weapon(2)
 
 	_update_limb_animation(delta, move_input.length_squared() > 0.01)
 	move_and_slide()
@@ -174,6 +187,38 @@ func _try_fire() -> void:
 		var target: Object = hit.get("collider")
 		if target != null and target.has_method("take_hit"):
 			target.call("take_hit")
+
+
+func _switch_weapon(slot: int) -> void:
+	if is_eliminated or is_reloading or slot == current_weapon_slot:
+		return
+
+	if current_weapon_slot == 1:
+		primary_ammo = ammo_in_magazine
+		primary_reserve = reserve_ammo
+	else:
+		secondary_ammo = ammo_in_magazine
+		secondary_reserve = reserve_ammo
+
+	current_weapon_slot = slot
+	if current_weapon_slot == 1:
+		weapon_name = "ARC RIFLE"
+		magazine_size = 24
+		fire_rate = 0.22
+		shot_range = 120.0
+		ammo_in_magazine = primary_ammo
+		reserve_ammo = primary_reserve
+	else:
+		weapon_name = "SCOUT PULSE"
+		magazine_size = 12
+		fire_rate = 0.42
+		shot_range = 180.0
+		ammo_in_magazine = secondary_ammo
+		reserve_ammo = secondary_reserve
+
+	fire_timer = 0.0
+	weapon_changed.emit(weapon_name)
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 
 
 func _start_reload() -> void:
@@ -263,6 +308,8 @@ func _configure_input_actions() -> void:
 	_add_key_action("sprint", KEY_SHIFT)
 	_add_key_action("reload", KEY_R)
 	_add_key_action("use_medkit", KEY_Q)
+	_add_key_action("weapon_primary", KEY_1)
+	_add_key_action("weapon_secondary", KEY_2)
 
 
 func _add_key_action(action_name: String, keycode: int) -> void:
