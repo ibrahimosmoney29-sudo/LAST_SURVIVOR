@@ -63,7 +63,8 @@ Status key:
 - [x] Basic cover obstacles
 - [x] First reusable walk-in training building prefab
 - [ ] Original island terrain and landscape
-- [ ] Forests, vegetation, roads, and bridges
+- [x] First reusable pine tree asset and perimeter tree placement
+- [ ] Expand forests, vegetation, roads, and bridges
 - [ ] Buildings, interiors, and landmarks
 - [ ] Environment props and lighting polish
 - [ ] Level-of-detail and occlusion optimization
